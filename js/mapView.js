@@ -2,7 +2,7 @@
 // OpenStreetMap tiles — the only map service contacted (Section 3.1).
 // Restaurant text is always set via textContent, never as HTML.
 
-import { buildStarsDisplay, buildTagDots } from "./render.js";
+import { buildRatingDisplay, buildTagDots } from "./render.js";
 import { hasLocation } from "./data.js";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -65,7 +65,7 @@ function buildPopup(restaurant, tagColors, onOpen, onNavigate) {
   box.appendChild(name);
   const line = document.createElement("div");
   line.className = "map-popup-line";
-  line.appendChild(buildStarsDisplay(restaurant.latest ? restaurant.latest.rating : null));
+  line.appendChild(buildRatingDisplay(restaurant.rating ?? (restaurant.latest ? restaurant.latest.rating : null), restaurant.raters));
   line.appendChild(buildTagDots(restaurant.tags, tagColors));
   box.appendChild(line);
   const open = document.createElement("button");

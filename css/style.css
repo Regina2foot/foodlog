@@ -1229,3 +1229,47 @@ tbody tr:hover {
 .migrate-box .hint {
   margin: 0.3rem 0 0.5rem;
 }
+
+/* Several people (Phase 2): an average rating as a number, names on visits,
+   each person's latest rating on the restaurant page. */
+.rating-average {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.visit-who {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.people-ratings {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.map-person {
+  display: inline-flex;
+  margin: 0 0 0.5rem;
+}
+
+.nickname-form {
+  margin-top: 0.75rem;
+}
+
+.token-help {
+  margin: -0.4rem 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.token-help summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.token-help ol {
+  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+}
+
+.token-help li {
+  margin-bottom: 0.3rem;
+}

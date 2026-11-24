@@ -29,6 +29,19 @@ export function buildStarsDisplay(rating) {
   return container;
 }
 
+// The rating shown in the list and the map popup (Section 10.2): stars, or
+// — when several people rated it — their average as a number, "4.3★ (3)".
+export function buildRatingDisplay(rating, raters = 1) {
+  if (raters > 1 && Number.isFinite(rating)) {
+    const span = document.createElement("span");
+    span.className = "rating-average";
+    span.textContent = `${rating.toFixed(1)}${STAR_SYMBOL} (${raters})`;
+    span.setAttribute("aria-label", `${rating.toFixed(1)} out of 5 stars, average of ${raters} people`);
+    return span;
+  }
+  return buildStarsDisplay(rating);
+}
+
 // What each star count means (one overall rating, CLAUDE.md Section 13).
 // Matches the Google import's N/10 conversion: ≤5/10 → 0, 6/10 → 1 … 10/10 → 5.
 export const RATING_LABELS = [
@@ -283,7 +296,7 @@ export function renderRestaurantList(
       );
     } else {
       row.append(
-        cell("col-rating", buildStarsDisplay(latest ? latest.rating : null)),
+        cell("col-rating", buildRatingDisplay(restaurant.rating ?? (latest ? latest.rating : null), restaurant.raters)),
         cell("col-tags", buildTagDots(tags, tagColors)),
         cell("col-date", showDistance ? formatDistance(restaurant.distanceKm) : formatDate(latest?.visited_at)),
         cell("col-comment", latest?.comment || restaurant.note || "")

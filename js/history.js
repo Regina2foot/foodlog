@@ -115,8 +115,9 @@ export function buildHistoryChart(visits) {
 }
 
 // One visit as a two-line card: date, stars and actions on top;
-// the comment underneath (if any).
-function renderVisitCard(visit, { onEdit, onDelete }) {
+// the comment underneath (if any). `who` = the person's name when several
+// people use the app; Edit/Delete only on my own visits (`canEdit`).
+function renderVisitCard(visit, { onEdit, onDelete, canEdit = true, who = "" }) {
   const card = el("div", { className: "visit-card" });
 
   const editButton = el("button", { type: "button", textContent: "Edit" });
@@ -131,8 +132,9 @@ function renderVisitCard(visit, { onEdit, onDelete }) {
   card.appendChild(
     el("div", { className: "visit-line" }, [
       el("span", { className: "visit-date", textContent: formatDate(visit.visited_at) || "—" }),
+      ...(who ? [el("span", { className: "visit-who", textContent: who })] : []),
       buildStarsDisplay(visit.rating ?? 0),
-      el("span", { className: "visit-actions" }, [editButton, deleteButton]),
+      el("span", { className: "visit-actions" }, canEdit ? [editButton, deleteButton] : []),
     ])
   );
   if (visit.comment) {
@@ -185,7 +187,7 @@ function renderVisitForm(visit, { onSave, onCancel }) {
 
 // Edit form for the restaurant itself (not a visit): name, tags, note,
 // plus "Delete restaurant". The location is changed via "Set location".
-function renderRestaurantForm(restaurant, allTags, tagColors, { onSave, onCancel, onDelete, onArchive }) {
+function renderRestaurantForm(restaurant, allTags, tagColors, { onSave, onCancel, onDelete, onArchive, deleteBlocked }) {
   const card = el("div", { className: "visit-card visit-edit" });
   const nameInput = el("input", { type: "text", value: restaurant.name || "" });
   const noteInput = el("textarea", { rows: 2, value: restaurant.note || "", placeholder: "e.g. who recommended it" });
@@ -229,6 +231,9 @@ function renderRestaurantForm(restaurant, allTags, tagColors, { onSave, onCancel
     onArchive(!restaurant.isArchived);
   });
   const deleteButton = el("button", { type: "button", textContent: "Delete restaurant", className: "danger-btn" });
+  // Friends' ratings are never deleted along with it (Section 10.3).
+  deleteButton.disabled = Boolean(deleteBlocked);
+  deleteButton.title = deleteBlocked || "";
   deleteButton.addEventListener("click", () => {
     const visits = restaurant.visits.length;
     if (confirm(`Delete "${restaurant.name}"${visits ? ` and its ${visits} visit(s)` : ""}? This cannot be undone.`)) {
@@ -242,7 +247,8 @@ function renderRestaurantForm(restaurant, allTags, tagColors, { onSave, onCancel
       labeled("Tags", tagsContainer),
       labeled("Note", noteInput),
     ]),
-    el("div", { className: "form-actions" }, [saveButton, cancelButton, archiveButton, deleteButton])
+    el("div", { className: "form-actions" }, [saveButton, cancelButton, archiveButton, deleteButton]),
+    ...(deleteBlocked ? [el("p", { className: "hint", textContent: deleteBlocked })] : [])
   );
   return card;
 }
@@ -305,6 +311,11 @@ function renderVisibility(restaurant, callbacks, ui) {
 // onAddVisit(),
 // onSaveNewVisit(fields), onEditVisit(id), onSaveVisit(id, fields),
 // onDeleteVisit(id), onCancel() (closes whichever form is open).
+// Several people (Section 10): `callbacks.people` = { show, nameOf(login),
+// isMine(login) } — names, each person's latest rating, Edit/Delete only
+// on my visits; `callbacks.deleteBlocked` = why it can't be deleted (or
+// null); `callbacks.wishlist` = { on, onToggle } for a shared restaurant
+// I haven't rated (or null).
 // With a private repo (Section 10): `callbacks.visibility` = { canMakePrivate,
 // whyNot } plus onMakeShared(), onShareInto(id | null, differentFrom),
 // onMakePrivate(); `ui.sharingMatches` = shared restaurants this one
@@ -330,6 +341,7 @@ export function renderRestaurantDetail(container, restaurant, callbacks, ui, all
         onCancel: callbacks.onCancel,
         onDelete: callbacks.onDeleteRestaurant,
         onArchive: callbacks.onArchive,
+        deleteBlocked: callbacks.deleteBlocked,
       })
     );
   } else {
@@ -383,7 +395,27 @@ export function renderRestaurantDetail(container, restaurant, callbacks, ui, all
     const editButton = el("button", { type: "button", textContent: "Edit restaurant" });
     editButton.addEventListener("click", callbacks.onEditRestaurant);
     actions.push(editButton);
+    if (callbacks.wishlist) {
+      const wishButton = el("button", {
+        type: "button",
+        textContent: callbacks.wishlist.on ? "Remove from my wishlist" : "Add to my wishlist",
+      });
+      wishButton.addEventListener("click", callbacks.wishlist.onToggle);
+      actions.push(wishButton);
+    }
     container.appendChild(el("div", { className: "form-actions detail-actions" }, actions));
+  }
+
+  // Each person's latest rating, when several people rated it.
+  const people = callbacks.people;
+  if (people?.show && restaurant.byPerson && restaurant.byPerson.size > 1) {
+    const parts = [...restaurant.byPerson.values()].map((v) => `${people.nameOf(v.created_by)} ${v.rating}★`);
+    container.appendChild(
+      el("p", {
+        className: "people-ratings",
+        textContent: `${parts.join(" · ")} — average ${restaurant.average.toFixed(1)}★`,
+      })
+    );
   }
 
   if (restaurant.visits.length > 0) {
@@ -414,7 +446,12 @@ export function renderRestaurantDetail(container, restaurant, callbacks, ui, all
             onSave: (fields) => callbacks.onSaveVisit(visit.id, fields),
             onCancel: callbacks.onCancel,
           })
-        : renderVisitCard(visit, { onEdit: callbacks.onEditVisit, onDelete: callbacks.onDeleteVisit })
+        : renderVisitCard(visit, {
+            onEdit: callbacks.onEditVisit,
+            onDelete: callbacks.onDeleteVisit,
+            canEdit: !people || people.isMine(visit.created_by),
+            who: people?.show ? people.nameOf(visit.created_by) : "",
+          })
     );
   }
   container.appendChild(list);

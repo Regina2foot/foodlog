@@ -21,6 +21,12 @@ import {
   mergePersonal,
   generateId,
   hasLocation,
+  withShownRating,
+  peopleIn,
+  personOf,
+  nicknamesOf,
+  setNickname,
+  cleanNickname,
   DATA_FILE,
 } from "./data.js";
 import { sortRestaurants, matchesMapFilter, STAR_VALUES } from "./sort.js";
@@ -55,7 +61,7 @@ import { createRestorePanel } from "./restoreView.js";
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-24a";
+const APP_VERSION = "2026-11-24b";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -145,6 +151,9 @@ let tagFilter = ""; // "" = all tags
 // City filter for the list: "" = all; NO_CITY = restaurants without a known city.
 const NO_CITY = "\u0000none";
 let cityFilter = "";
+// Person filter for the list and the map (Section 10.2): "" = everyone,
+// else one person (data.js personOf) — only what they rated, their rating.
+let personFilter = "";
 let tagColors = new Map(); // tag -> colour, recomputed whenever the list is rendered
 let formTags = []; // New form's current tag selection
 let renamingTag = null; // tag whose rename input is open in Settings
@@ -268,6 +277,12 @@ const els = {
   updateLocationButton: document.getElementById("btn-update-location"),
   cityFilter: document.getElementById("city-filter"),
   cityFilterLabel: document.getElementById("city-filter-label"),
+  personFilter: document.getElementById("person-filter"),
+  personFilterLabel: document.getElementById("person-filter-label"),
+  mapPersonFilter: document.getElementById("map-person-filter"),
+  mapPersonLabel: document.getElementById("map-person-label"),
+  nicknameForm: document.getElementById("nickname-form"),
+  nicknameInput: document.getElementById("setting-nickname"),
   sortDirButton: document.getElementById("btn-sort-dir"),
   refreshButton: document.getElementById("btn-refresh"),
   exportButton: document.getElementById("btn-export-csv"),
@@ -341,7 +356,8 @@ function matchesNameSearch(restaurant) {
 }
 
 function refreshList() {
-  views = currentViews();
+  refreshPersonFilters();
+  views = withShownRating(currentViews(), personFilter);
   tagColors = computeTagColors(doc);
   // Distances only exist once the user has shared their position.
   const position = lastPosition();
@@ -370,8 +386,11 @@ function refreshList() {
   } else {
     // Rated = has at least one visit; Wishlist = no visits (Section 8).
     // Archived restaurants only show in their own view (if enabled).
+    // With a person picked, Rated and Archived show only what they rated.
     const inView = views.filter((r) =>
-      listView === "archived" ? r.isArchived : !r.isArchived && (listView === "wishlist" ? r.isWishlist : r.isRated)
+      listView === "archived"
+        ? r.isArchived && (!personFilter || r.isRated)
+        : !r.isArchived && (listView === "wishlist" ? r.isWishlist : r.isRated)
     );
     refreshTagFilter(inView);
     refreshCityFilter(inView);
@@ -390,6 +409,8 @@ function refreshList() {
     els.tagFilterContainer.hidden = true;
     els.cityFilterLabel.hidden = true;
   }
+  // The wishlist is always mine, so no person choice there.
+  if (showDuplicates || listView === "wishlist") els.personFilterLabel.hidden = true;
 
   const allSelected = sorted.length > 0 && sorted.every((r) => selectedIds.has(r.id));
   renderListHeader(els.restaurantTableHeaderRow, mode, (checked) => {
@@ -419,6 +440,8 @@ function refreshList() {
       emptyMessage:
         nameSearch || tagFilter
           ? "No restaurants match your search or tag filter."
+          : personFilter && listView !== "wishlist"
+            ? `${nameOf(personFilter)} hasn't rated anything here yet.`
           : listView === "archived" && !showDuplicates
             ? "No archived restaurants."
             : undefined,
@@ -430,6 +453,7 @@ function refreshList() {
   refreshTagPicker();
   refreshTagManager();
   refreshMigrateBox();
+  refreshNicknameForm();
   refreshMap();
 }
 
@@ -437,8 +461,9 @@ function refreshList() {
 function refreshMap() {
   if (els.mapPanel.hidden) return;
   // Archived (closed) restaurants never appear on the map.
-  // Only what's in my lists: rated by anyone, or on my wishlist.
-  const active = views.filter((r) => !r.isArchived && (r.isRated || r.isWishlist));
+  // Only what's in my lists: rated by anyone, or on my wishlist — or, with
+  // a person picked, only what they rated.
+  const active = views.filter((r) => !r.isArchived && (r.isRated || (!personFilter && r.isWishlist)));
   // "Show on map" for a restaurant the filter hides: clear the filter.
   const focus = pendingFocusId && active.find((r) => r.id === pendingFocusId);
   if (focus && !matchesMapFilter(focus, mapFilter)) mapFilter = { ratings: new Set(), tags: new Set() };
@@ -814,6 +839,71 @@ function refreshTagFilter(restaurantsInView) {
 
 // City dropdown (cities from the stored addresses, data.js cityOf). Only
 // shown when the current view has more than one city (or some unknown).
+// --- Several people (Section 10.2) ---------------------------------------
+
+function myPersonKey() {
+  return personOf(null, currentUser);
+}
+
+// A person's name as shown: "Me", their nickname, or their GitHub login.
+function nameOf(login) {
+  if (isMine(login) || login === myPersonKey()) return "Me";
+  return nicknamesOf(doc).get(login) || login;
+}
+
+// Everyone with ratings; names and the person choice only appear once a
+// second person has rated something.
+function currentPeople() {
+  return peopleIn(currentViews(), currentUser);
+}
+
+function refreshPersonFilters() {
+  const people = currentPeople();
+  if (personFilter && !people.includes(personFilter)) personFilter = "";
+  const show = people.length > 1;
+  els.personFilterLabel.hidden = !show;
+  els.mapPersonLabel.hidden = !show;
+  for (const select of [els.personFilter, els.mapPersonFilter]) {
+    select.textContent = "";
+    select.appendChild(el("option", { value: "", textContent: "Everyone" }));
+    for (const person of people) select.appendChild(el("option", { value: person, textContent: nameOf(person) }));
+    select.value = personFilter;
+  }
+}
+
+function setPersonFilter(value) {
+  personFilter = value;
+  selectedIds.clear();
+  refreshList();
+}
+
+function refreshNicknameForm() {
+  els.nicknameForm.hidden = !currentUser;
+  if (currentUser && document.activeElement !== els.nicknameInput) {
+    els.nicknameInput.value = nicknamesOf(files.shared.doc).get(currentUser) || "";
+  }
+}
+
+async function saveNickname() {
+  const name = cleanNickname(els.nicknameInput.value);
+  const taken = [...nicknamesOf(files.shared.doc)].some(
+    ([login, other]) => login !== currentUser && other.toLowerCase() === name.toLowerCase()
+  );
+  if (name && taken) {
+    setStatus(els.settingsStatus, `Someone else is already called "${name}" — please choose another nickname.`, true);
+    return;
+  }
+  setStatus(els.settingsStatus, "Saving…");
+  try {
+    await writeFile("shared", (d) => setNickname(d, currentUser, name), { message: "Set my nickname" });
+    refreshList();
+    refreshNicknameForm();
+    setStatus(els.settingsStatus, name ? `Saved — friends see you as "${name}".` : "Nickname removed — friends see your GitHub login.");
+  } catch (err) {
+    setStatus(els.settingsStatus, describeError(err, "Failed to save"), true);
+  }
+}
+
 function matchesCityFilter(r) {
   if (!cityFilter) return true;
   return cityFilter === NO_CITY ? !r.city : r.city === cityFilter;
@@ -886,11 +976,24 @@ const isMine = (createdBy) => !currentUser || !createdBy || createdBy === "unkno
 
 // Deletes restaurants (and their visits) from whichever file holds them,
 // and forgets my tags/notes/wishlist entries for the shared ones.
+// Restaurants friends rated are never deleted — their ratings would go too
+// (Section 10.3; checked again on the freshly loaded file).
 async function deleteRestaurantsEverywhere(ids) {
+  const ratedByOthers = (visits, id) => visits.some((v) => v.restaurant_id === id && !isMine(v.created_by));
+  const blocked = ids.filter((id) => ratedByOthers(doc.visits, id));
+  if (blocked.length) {
+    throw new Error(
+      ids.length === 1
+        ? "Friends have rated it, so it can't be deleted — archive it instead (Edit restaurant → Archive)"
+        : `${blocked.length} of the selected restaurants have been rated by friends, so nothing was deleted — untick those, or archive them instead`
+    );
+  }
   const sharedIds = ids.filter((id) => fileOf(id) === "shared");
   const privateIds = ids.filter((id) => fileOf(id) === "private");
   if (sharedIds.length) {
-    await writeFile("shared", (d) => deleteRestaurants(d, sharedIds), { message: `Delete ${sharedIds.length} restaurant(s)` });
+    await writeFile("shared", (d) => deleteRestaurants(d, sharedIds.filter((id) => !ratedByOthers(d.visits, id))), {
+      message: `Delete ${sharedIds.length} restaurant(s)`,
+    });
   }
   if (twoFiles()) {
     await writeFile("private", (d) => dropPersonal(deleteRestaurants(d, privateIds), sharedIds), {
@@ -1046,6 +1149,13 @@ function refreshDetail() {
     return;
   }
   const id = restaurant.id;
+  // Only my own visits can be changed (Section 10.3).
+  const ownVisit = (visitId) => {
+    if (!isMine(restaurant.visits.find((v) => v.id === visitId)?.created_by)) {
+      throw new Error("Only whoever made a visit can change or delete it");
+    }
+  };
+  const ratedByFriends = restaurant.visits.some((v) => !isMine(v.created_by));
   const open = (changes) => {
     detailUi = { ...closedDetailUi(), ...changes };
     refreshDetail();
@@ -1106,9 +1216,34 @@ function refreshDetail() {
         }, "Visit added."),
       onEditVisit: (visitId) => open({ editingVisitId: visitId }),
       onSaveVisit: (visitId, fields) =>
-        saveDetailChange(() => writeFile(fileOf(id), (d) => updateVisit(d, visitId, fields), { message: "Edit visit" }), "Visit updated."),
+        saveDetailChange(async () => {
+          ownVisit(visitId);
+          await writeFile(fileOf(id), (d) => updateVisit(d, visitId, fields), { message: "Edit visit" });
+        }, "Visit updated."),
       onDeleteVisit: (visitId) =>
-        saveDetailChange(() => writeFile(fileOf(id), (d) => deleteVisit(d, visitId), { message: "Delete visit" }), "Visit deleted."),
+        saveDetailChange(async () => {
+          ownVisit(visitId);
+          await writeFile(fileOf(id), (d) => deleteVisit(d, visitId), { message: "Delete visit" });
+        }, "Visit deleted."),
+      // Several people (Section 10): names, guards, my wishlist.
+      people: { show: currentPeople().length > 1, nameOf, isMine },
+      deleteBlocked: ratedByFriends
+        ? "Friends have rated it, so it can't be deleted (their ratings would be lost). Archive it instead, or delete your own visits."
+        : null,
+      wishlist:
+        twoFiles() && restaurant.visibility === "shared" && !restaurant.ratedByMe && (restaurant.onMyWishlist || !restaurant.isWishlist)
+          ? {
+              on: Boolean(restaurant.onMyWishlist),
+              onToggle: () =>
+                saveDetailChange(
+                  () =>
+                    writeFile("private", (d) => (restaurant.onMyWishlist ? removeFromWishlist(d, [id]) : addToWishlist(d, id)), {
+                      message: "Update my wishlist",
+                    }),
+                  restaurant.onMyWishlist ? "Removed from your wishlist." : "Added to your wishlist."
+                ),
+            }
+          : null,
       // Private / Shared (Section 10.3), only with a private repo.
       visibility: twoFiles()
         ? {
@@ -1677,6 +1812,10 @@ function initPickers() {
 function initSettingsPanel() {
   document.getElementById("app-version").textContent = `App version: ${APP_VERSION}`;
   els.migrateButton.addEventListener("click", runMigration);
+  els.nicknameForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveNickname();
+  });
   const current = getSettings();
   if (current.owner && current.repo) {
     els.dataRepoInput.value = `${current.owner}/${current.repo}`;
@@ -1901,6 +2040,8 @@ function initSortControls() {
     selectedIds.clear();
     refreshList();
   });
+  els.personFilter.addEventListener("change", () => setPersonFilter(els.personFilter.value));
+  els.mapPersonFilter.addEventListener("change", () => setPersonFilter(els.mapPersonFilter.value));
 
   els.sortDirButton.addEventListener("click", () => {
     const state = sortState[listView];

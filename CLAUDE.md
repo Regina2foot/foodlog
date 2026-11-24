@@ -378,6 +378,10 @@ save):
   Section 13. A 0 is a real rating ("no recommendation"), not "unrated"
 - `comment`, `visited_at` (`YYYY-MM-DD`), `created_by`, `created_at`
 
+**Nicknames** (`people`, shared file only, added 2026-11): GitHub login →
+nickname (max 30 characters), each person sets only their own in
+Settings; without one the login is shown (Section 10.2).
+
 **Tag colours** (`tag_colors`, added 2026-11): tag → `#rrggbb`; only
 valid hex colours are used. Filled in automatically by the app on every
 save (Section 9.9); entries of tags no longer in use may stay.
@@ -459,6 +463,15 @@ save (Section 9.9); entries of tags no longer in use may stay.
   before the country without digits — addresses come from Nominatim in
   the form "Street 12, City, Country"). Combines with the tag filter and
   name search; hidden in the duplicates view
+- **Several people** (2026-11, Section 10): the rating column shows the
+  stars, or — when several people rated a place — their average as a
+  number, "4.3★ (3)" (average of each person's *latest* rating · people;
+  `buildRatingDisplay`). Sorting by rating and the map's star chips use
+  it (rounded for the chips). A **Person** dropdown next to City
+  (Everyone · Me · each person by nickname; only once a second person has
+  rated something, not in Wishlist): one person = only the places they
+  rated, with their latest rating, date and comment
+  (`withShownRating` in `data.js`). Shared with the map's dropdown
 - **Tag filter**: a row of chips (one tag at a time, only tags in the
   current view); the chips double as the colour legend
 - **Name search** above the list: filters by restaurant name while typing,
@@ -517,6 +530,13 @@ save (Section 9.9); entries of tags no longer in use may stay.
   9.10) / **Delete restaurant** (confirmation; deletes its visits too)
 - Rating-over-time chart (hand-rolled SVG: 0–5★ axis, visit dates, only
   when there are visits)
+- **Several people** (2026-11): a line with each person's latest rating
+  and the average ("Me 5★ · Anna 4★ — average 4.5★") when 2+ rated it;
+  each visit card shows whose it is; **Edit/Delete only on my own
+  visits** (also checked when saving); **Delete restaurant** is disabled
+  (with the reason) when friends have rated it — archive instead; on a
+  shared restaurant I haven't rated: **Add to my wishlist** / **Remove
+  from my wishlist** (my private file's `wishlist`)
 - Visits, newest first, one two-line card each (date, stars, Edit/Delete;
   then the comment). **Add visit** / **Edit** opens a visit form: rating
   (with meaning), comment, visit date. Delete asks first
@@ -545,6 +565,8 @@ save (Section 9.9); entries of tags no longer in use may stay.
   for the position (only then, Section 3.1) and shows it as a blue dot
   with a faint accuracy circle, centring the map on it. The dot stays
   while the app is open (also updated by the list's distance sort)
+- **Person** dropdown above the filters (same choice as the list's, 9.2):
+  one person = only the places they rated (my wishlist hidden meanwhile)
 - **Filters** (kept while the app is open; `matchesMapFilter` in
   `sort.js`), two horizontally scrolling chip rows: rating chips **All ·
   5★ · 4★ · 3★ · 2★ · 1★ · 0★ · Wishlist** — any combination, judged by
@@ -800,6 +822,15 @@ save (Section 9.9); entries of tags no longer in use may stay.
   401 shows "token rejected — paste it again". A missing data *repo* is an
   error (so a typo never looks like an empty list); a missing *file* is a
   normal fresh start
+- Under the token field a collapsible **"What is this and how do I get
+  one?"** for friends: a token is like a password just for this app; a
+  free GitHub account and an invitation to the organization are needed;
+  the five steps to create a fine-grained token (resource owner = the
+  organization, the shared and their private repo, Contents: read and
+  write); it stays in this browser
+- **My nickname** (shown to friends next to my ratings): saved in the
+  shared file's `people` (Section 8); a nickname someone else already
+  uses is refused
 - With a private repo and old data still in the shared one: the one-time
   **Move to my private repo** box (Section 10.4)
 - **Archive** checkbox (9.10) and **Tags** (9.9)
@@ -1011,9 +1042,16 @@ is still fine on a phone) and more people means more write conflicts
        the migration
 4. [x] Migration of the owner's data (10.4) — organization set up by the
        user 2026-11 (Section 7); built 2026-11-24
-5. [ ] Multi-person display and guards: names, averages, the person
-       selector (list + map), personal tags/notes, wishlist references,
-       edit/delete guards
+5. [x] Multi-person display and guards (built 2026-11-24; decided with
+       the user: nicknames in the shared file, an average shown as
+       "4.3★ (3)", a picked person shows only their rated places, the
+       Person dropdown next to City). `data.js`: `byPerson`, `average`,
+       `ratedByMe` on each view, `personOf`, `withShownRating`,
+       `peopleIn`, nicknames; guards in `app.js` (`ownVisit`,
+       `deleteRestaurantsEverywhere` refuses restaurants friends rated,
+       re-checked on the fresh file). Names and the dropdowns only appear
+       once a second person has rated something, so the single-user app
+       looks as before
 6. [ ] Setup guide for friends (README), first friend invited; fold the
        final state into Sections 5, 8, 9 and retire this plan
 

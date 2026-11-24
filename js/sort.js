@@ -32,13 +32,14 @@ export function sortRestaurants(restaurants, field, dir = "desc") {
     }
     case "rating":
     default:
-      return list.sort(compareBy((r) => r.latest?.rating ?? -1, dir));
+      // `rating` = the shown rating (data.js withShownRating: average or one person's).
+      return list.sort(compareBy((r) => r.rating ?? r.latest?.rating ?? -1, dir));
   }
 }
 
 // Map tab filter (CLAUDE.md Section 9.5). `ratings`: a Set of
-// "wishlist" and/or star values "0"–"5" (judged by the latest visit, like
-// the list), any combination; empty = everything. `tags`: a Set — empty =
+// "wishlist" and/or star values "0"–"5" (judged by the shown rating, like
+// the list — an average is rounded), any combination; empty = everything. `tags`: a Set — empty =
 // any; otherwise the restaurant needs at least one of them.
 export const STAR_VALUES = ["0", "1", "2", "3", "4", "5"];
 
@@ -47,6 +48,6 @@ export function matchesMapFilter(restaurant, { ratings = new Set(), tags = new S
   if (ratings.size === 0) return true;
   // A restaurant friends rated can also be on my wishlist: either matches.
   if (restaurant.isWishlist && ratings.has("wishlist")) return true;
-  const value = restaurant.latest?.rating;
-  return Boolean(restaurant.isRated) && Number.isFinite(value) && ratings.has(String(value));
+  const shown = restaurant.rating ?? restaurant.latest?.rating;
+  return Boolean(restaurant.isRated) && Number.isFinite(shown) && ratings.has(String(Math.round(shown)));
 }

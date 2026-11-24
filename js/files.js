@@ -27,6 +27,8 @@ export function mergeFiles(shared, priv) {
     // My colours win; the shared file's are only a fallback (the old
     // single-user format, until the migration).
     tag_colors: { ...tagColorsOf(shared), ...tagColorsOf(priv) },
+    // Nicknames are shared (Section 10.2).
+    ...(shared.people ? { people: shared.people } : {}),
     restaurants: [
       ...shared.restaurants.map((r) => {
         const mine = personal[r.id];

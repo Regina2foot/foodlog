@@ -58,6 +58,9 @@ const byNewestVisit = (a, b) =>
 // `isArchived`: marked as closed (`archived_at` set) — kept for the
 // record, but left out of Rated/Wishlist, the map and Find locations.
 // `city`: from the address (cityOf), for the list's city filter.
+// Several people (Section 10.2): `byPerson` = person (personOf) → their
+// latest visit, `average` = the mean of those latest ratings (so someone
+// who went ten times doesn't count more), `ratedByMe`.
 export function buildRestaurantViews(doc, { me = null } = {}) {
   const isMine = (createdBy) => !me || !createdBy || createdBy === "unknown" || createdBy === me;
   const visitsByRestaurant = new Map();
@@ -69,17 +72,83 @@ export function buildRestaurantViews(doc, { me = null } = {}) {
     const visits = (visitsByRestaurant.get(r.id) || []).sort(byNewestVisit);
     const ratedByMe = visits.some((v) => isMine(v.created_by));
     const unvisitedAndMine = visits.length === 0 && (r.visibility === "private" || isMine(r.created_by));
+    const byPerson = new Map();
+    for (const v of visits) {
+      const person = personOf(v.created_by, me);
+      if (!byPerson.has(person)) byPerson.set(person, v); // newest first
+    }
+    const ratings = [...byPerson.values()].map((v) => v.rating).filter(Number.isFinite);
     return {
       ...r,
       tags: Array.isArray(r.tags) ? r.tags : [],
       visits,
       latest: visits[0] || null,
+      byPerson,
+      average: ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null,
+      ratedByMe,
       isRated: visits.length > 0,
       isWishlist: !ratedByMe && (Boolean(r.onMyWishlist) || unvisitedAndMine),
       isArchived: Boolean(r.archived_at),
       city: cityOf(r.address),
     };
   });
+}
+
+// --- Several people (Section 10.2) ---------------------------------------
+
+// Who a visit belongs to: my own (or old ones without a creator) all count
+// as me — my login, or "me" while it isn't known.
+export function personOf(createdBy, me) {
+  const mine = !me || !createdBy || createdBy === "unknown" || createdBy === me;
+  return mine ? me || "me" : createdBy;
+}
+
+// The rating the list and map show. `person` "" = everyone: the average of
+// each person's latest rating, with `raters` = how many people. With one
+// person: only what they rated (`isRated`), their latest rating and visit
+// (`latest`, for the date and comment columns).
+export function withShownRating(views, person = "") {
+  return views.map((v) => {
+    if (!person) return { ...v, rating: v.average, raters: v.byPerson.size };
+    const visit = v.byPerson.get(person) || null;
+    return { ...v, latest: visit, rating: visit ? visit.rating : null, raters: visit ? 1 : 0, isRated: Boolean(visit) };
+  });
+}
+
+// Everyone with at least one visit, me first.
+export function peopleIn(views, me) {
+  const myKey = personOf(null, me);
+  const others = new Set();
+  let mine = false;
+  for (const v of views) {
+    for (const person of v.byPerson.keys()) {
+      if (person === myKey) mine = true;
+      else others.add(person);
+    }
+  }
+  return [...(mine ? [myKey] : []), ...[...others].sort((a, b) => a.localeCompare(b))];
+}
+
+// Nicknames (shared file, `people`: { "<GitHub login>": "Anna" }). Each
+// person sets only their own; without one the login is shown.
+export const MAX_NICKNAME = 30;
+
+export function nicknamesOf(doc) {
+  const raw = doc && doc.people;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return new Map();
+  return new Map(Object.entries(raw).filter(([, name]) => typeof name === "string" && name.trim()));
+}
+
+export function cleanNickname(name) {
+  return String(name || "").replace(/\s+/g, " ").trim().slice(0, MAX_NICKNAME);
+}
+
+export function setNickname(doc, login, name) {
+  const people = nicknamesOf(doc);
+  const clean = cleanNickname(name);
+  if (clean) people.set(login, clean);
+  else people.delete(login);
+  return { ...doc, people: Object.fromEntries(people) };
 }
 
 export function addRestaurant(doc, restaurant, firstVisit = null) {

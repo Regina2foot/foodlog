@@ -59,6 +59,10 @@
         City
         <select id="city-filter"></select>
       </label>
+      <label class="city-filter" id="person-filter-label" hidden>
+        Person
+        <select id="person-filter"></select>
+      </label>
       <label class="checkbox-label">
         <input type="checkbox" id="show-duplicates" />
         Show possible duplicates
@@ -96,6 +100,10 @@
   <ul id="map-results" class="map-results" hidden></ul>
   <p id="map-summary" class="hint map-summary"></p>
   <div id="locate-panel" class="locate-panel" hidden></div>
+  <label class="city-filter map-person" id="map-person-label" hidden>
+    Person
+    <select id="map-person-filter"></select>
+  </label>
   <div id="map-filters" class="map-filters">
     <div id="map-rating-filter" class="tag-filter" role="group" aria-label="Show only these ratings on the map"></div>
     <div id="map-tag-filter" class="tag-filter" role="group" aria-label="Show only these tags on the map"></div>
@@ -192,10 +200,43 @@
           Personal access token
           <input type="password" id="setting-token" autocomplete="off" placeholder="fine-grained PAT" />
         </label>
+        <details class="token-help">
+          <summary>What is this and how do I get one?</summary>
+          <p>
+            A personal access token is like a password just for this app: it
+            lets the app read and save the Foodlog data on GitHub for you. You
+            need a free <strong>GitHub account</strong> (github.com → Sign up)
+            and an invitation to the Foodlog organization from whoever runs it.
+          </p>
+          <ol>
+            <li>On github.com: your profile picture → <strong>Settings</strong> →
+              <strong>Developer settings</strong> (at the bottom) →
+              <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> →
+              <strong>Generate new token</strong>.</li>
+            <li>Any name (e.g. "Foodlog"); <strong>Resource owner</strong>: the
+              Foodlog organization; an expiration date you like.</li>
+            <li><strong>Repository access</strong>: "Only select repositories" →
+              the shared data repo and your own private repo.</li>
+            <li><strong>Permissions</strong> → Repository permissions →
+              <strong>Contents: Read and write</strong>. Nothing else.</li>
+            <li><strong>Generate token</strong>, copy it and paste it above. If
+              GitHub says it's waiting for approval, ask the organization's owner.</li>
+          </ol>
+          <p>The token stays only in this browser. Never send it to anyone.</p>
+        </details>
         <p id="settings-status" class="hint"></p>
         <div class="form-actions">
           <button type="submit">Save settings</button>
           <button type="button" id="btn-remove-token">Remove token</button>
+        </div>
+      </form>
+      <form id="nickname-form" class="nickname-form" hidden>
+        <label>
+          My nickname (shown to friends next to my ratings)
+          <input type="text" id="setting-nickname" autocomplete="off" maxlength="30" placeholder="e.g. Anna" />
+        </label>
+        <div class="form-actions">
+          <button type="submit">Save nickname</button>
         </div>
       </form>
       <div id="migrate-box" class="migrate-box" hidden>
