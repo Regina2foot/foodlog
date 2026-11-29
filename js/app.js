@@ -69,7 +69,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29j";
+const APP_VERSION = "2026-11-29k";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -227,6 +227,12 @@ async function writeFile(target, mutate, { message, maxAttempts = 2 } = {}) {
   throw lastError;
 }
 
+// True while the last load failed because the setup doesn't work (wrong
+// or expired token, no access, repo not found) — then the welcome page
+// shows instead of the list. Network trouble (status 0) doesn't count.
+let setupProblem = false;
+const SETUP_ERRORS = [401, 403, 404];
+
 async function loadData() {
   setStatus(els.statusMessage, "Loading…");
   try {
@@ -240,6 +246,8 @@ async function loadData() {
     ]);
     files.shared = { doc: sharedResult.doc, sha: sharedResult.sha };
     files.private = privateResult ? { doc: privateResult.doc, sha: privateResult.sha } : null;
+    setupProblem = false;
+    refreshWelcome();
     refreshMerged();
     syncHistoryFileChoice();
     refreshList();
@@ -254,6 +262,10 @@ async function loadData() {
             (pendingMigration() ? " Your wishlist, tags and notes are still in the shared repo — see Settings → Data repo & token." : "")
     );
   } catch (err) {
+    if (err instanceof GitHubApiError && SETUP_ERRORS.includes(err.status)) {
+      setupProblem = true;
+      refreshWelcome();
+    }
     setStatus(els.statusMessage, describeError(err, "Failed to load"), true);
   }
 }
@@ -1332,7 +1344,7 @@ function showList() {
   detailUi = closedDetailUi();
   els.detailPanel.hidden = true;
   // Before setup, the welcome page stands in for the list.
-  els.listPanel.hidden = !hasCompleteSettings();
+  els.listPanel.hidden = welcomeNeeded();
 }
 
 function initDetailView() {
@@ -1915,10 +1927,15 @@ function initSettingsPanel() {
   });
 }
 
-// Without a repo and token the List tab shows the welcome page with the
-// steps for joining (so the app link alone is enough to send a friend).
+// Without a working setup the List tab shows the welcome page with the
+// steps for joining (so the app link alone is enough to send a friend):
+// repo or token missing, or the last load failed because of them.
+function welcomeNeeded() {
+  return !hasCompleteSettings() || setupProblem;
+}
+
 function refreshWelcome() {
-  const needed = !hasCompleteSettings();
+  const needed = welcomeNeeded();
   document.getElementById("welcome-panel").hidden = !needed;
   els.listPanel.hidden = needed || !els.detailPanel.hidden;
 }

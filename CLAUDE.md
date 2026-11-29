@@ -423,7 +423,10 @@ save (Section 9.9); entries of tags no longer in use may stay.
   **Settings** (import and export live there, 9.13). A status line under the tab bar is
   visible on every tab; an update banner appears there when needed (9.14)
 - **Welcome page** (2026-11-29): while no data repo or token is set
-  (`hasCompleteSettings`), the List tab shows "Welcome to Foodlog" instead
+  (`hasCompleteSettings`) — or the last load failed because of the setup
+  (401 wrong/expired token, 403 no permission, 404 repo not found or no
+  access; not network errors), until a load succeeds (`welcomeNeeded`) —
+  the List tab shows "Welcome to Foodlog" instead
   of the list — one line on what's shared and what stays private, then
   five short steps (GitHub account and send the username; accept the
   invitation; get the two repo names, e.g. `our-group/…`; create a token
