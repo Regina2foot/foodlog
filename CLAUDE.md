@@ -425,7 +425,8 @@ save (Section 9.9); entries of tags no longer in use may stay.
 - **Welcome page** (2026-11-29): while no data repo or token is set
   (`hasCompleteSettings`), the List tab shows "Welcome to Foodlog" instead
   of the list — what Foodlog is, what's shared and what stays private, and
-  the friend's five steps (GitHub account, accept the invitation, get the
+  the friend's five steps in their real order (GitHub account and send
+  the username to whoever runs the group, accept the invitation, get the
   two repo names from the owner — "names may differ", create a token,
   enter it all in Settings) with **Open Settings** (opens Data repo &
   token and its token help). Generic, no names, since the app is public;
