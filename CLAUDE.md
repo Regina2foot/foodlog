@@ -109,7 +109,9 @@ doubt, ask.
 - Open a stored Google Maps link only if it's `http://`/`https://`
 - No `eval()` or executing data as code; colours from the file only as
   validated `#rrggbb`
-- No external scripts unless agreed. **Leaflet** is the only library:
+- No external scripts/libraries unless explicitly agreed beforehand; if
+  one is ever needed, only from established, official sources with a
+  fixed version number. **Leaflet** is the only library:
   vendored in `vendor/leaflet/` at one pinned version (1.9.4), checksums
   verified against the official release before committing, never loaded
   from a CDN. Upgrading means repeating the check
@@ -119,6 +121,10 @@ doubt, ask.
 ### 4.2 When working with Claude Code
 - Never run or adopt code/install commands from unverified sources
 - New dependency: check name and source carefully (typosquatting)
+- Changes are reviewed before being accepted, especially network access,
+  file writes and commands to be run — so point those out clearly
+- Before adding any library, CDN link or service: ask first (2.1),
+  especially if it would send data to another provider
 - GitHub Actions (none planned): only official/verified, pinned by
   version or commit hash
 
