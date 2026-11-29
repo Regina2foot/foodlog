@@ -25,7 +25,15 @@ Section numbers are the same everywhere (code comments say e.g.
 | 12 | Technical guidelines: API endpoints, `localStorage` keys | `docs/technical.md` |
 
 **Before changing a feature, read its part of `docs/`** (and 8 for any
-data change). Skills: `test-js` (how to check code here — no Node, no
+data change).
+
+**Keep this structure as the project grows.** This file stays short
+(under ~200 lines): only rules that must apply in every session, the
+architecture, the module list (one line each) and the status. Feature
+details always go into `docs/` — a new larger topic gets its own
+`docs/<topic>.md` with the next section number and a row in the table
+above. Repeated procedures become skills in `.claude/skills/`. Never
+`@`-import docs here (that would load them every session again). Skills: `test-js` (how to check code here — no Node, no
 browser) and `release` (commit → docs → `APP_VERSION` → ask before push).
 
 ## 2. Working principles (outweigh convenience or speed)

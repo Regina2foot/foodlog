@@ -10,7 +10,12 @@ description: Finishing a Foodlog step — commit, keep the docs in step, bump AP
    `docs/data-model.md`, Phase 2 → `docs/phase2.md`, decisions/ideas →
    `docs/decisions.md`, APIs/keys → `docs/technical.md`) and the module
    list in `CLAUDE.md` if a file was added. The docs describe the app as
-   it is. User-facing changes may also need `README.md`.
+   it is. User-facing changes may also need `README.md`. New details go
+   into `docs/`, not `CLAUDE.md` — it stays under ~200 lines (see its
+   "Keep this structure" rule).
+   **Status**: when a milestone or larger step is done, tick it in the
+   milestone list (e.g. Section 10.6) and update the status line at the
+   end of `CLAUDE.md`, so a new session knows what comes next.
 2. **Checks**: run the `test-js` skill's checks for what changed.
 3. **APP_VERSION**: before every push that changes app code (anything
    the browser loads: `js/`, `css/`, `index.html`, icons, manifest), bump
