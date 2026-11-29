@@ -195,5 +195,6 @@ Plain HTML/CSS/JavaScript, split into ES modules under `js/`:
 - `restoreView.js` – Settings → History (bring back deleted restaurants)
 - `app.js` – wires the modules together, event handling, entry point
 
-See `CLAUDE.md` for the full project context, data model, and the
-principles this app is built to follow (privacy, security, extensibility).
+See `CLAUDE.md` for the principles this app is built to follow (privacy,
+security, extensibility) and `docs/` for the data model and a detailed
+description of every feature.
