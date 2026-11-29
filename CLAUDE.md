@@ -424,17 +424,15 @@ save (Section 9.9); entries of tags no longer in use may stay.
   visible on every tab; an update banner appears there when needed (9.14)
 - **Welcome page** (2026-11-29): while no data repo or token is set
   (`hasCompleteSettings`), the List tab shows "Welcome to Foodlog" instead
-  of the list — what Foodlog is, what's shared and what stays private, and
-  the friend's five steps in their real order (GitHub account and send
-  the username to whoever runs the group, accept the invitation, get the
-  two repo names from the owner — "names may differ"; only then the
-  token, since GitHub lists the repos only once the friend has access;
-  create a token, enter it all in Settings) with **Open Settings** (opens
-  Data repo & token and its token help). Step 4 contains the token steps
-  themselves, copied at start-up from Settings' "What is this and how do I
-  get one?" list (`#token-steps`, one text to maintain), and says where
-  that explanation is in Settings. Generic, no names, since the app is public;
-  so the app link alone is enough to send a friend
+  of the list — one line on what's shared and what stays private, then
+  five short steps (GitHub account and send the username; accept the
+  invitation; get the two repo names, e.g. `our-group/…`; create a token
+  — pointing to Settings → Data repo & token → "What is this and how do I
+  get one?", the only place the token steps are written; enter it all in
+  Settings and set a nickname) and **Open Settings** (opens that section
+  and its token help). Deliberately short (the user's wish), generic, no
+  real names since the app is public — so the app link alone is enough
+  to send a friend
 - **Phone back button**: the list is the "home" history entry; opening a
   restaurant or another tab adds exactly one entry (further navigation
   replaces it), so back returns to the list, and back from the list leaves

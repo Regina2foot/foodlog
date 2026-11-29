@@ -40,41 +40,24 @@
   <div id="welcome-panel" class="welcome" hidden>
     <h2>Welcome to Foodlog</h2>
     <p>
-      Foodlog is a restaurant log for a small group of friends: rate the
-      places you've been to, keep a wishlist, and see everything on a map.
-      Your ratings are shared with the group; your wishlist, tags and notes
-      stay private.
+      A restaurant log for a small group of friends. Your ratings are shared
+      with the group; your wishlist, tags and notes stay private.
     </p>
-    <p><strong>To join the group:</strong></p>
+    <p><strong>To join:</strong></p>
     <ol>
-      <li><strong>GitHub account:</strong> create a free one on
+      <li><strong>GitHub account:</strong> sign up for free on
         <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com</a>
-        (Foodlog keeps its data there). Send your GitHub username to the
-        person who runs the group.</li>
-      <li><strong>Accept the invitation:</strong> they invite you to their
-        GitHub organization, and GitHub sends you an email →
-        <strong>Join</strong>.</li>
-      <li><strong>Wait until they've given you access</strong> and sent you two
-        names: the group's shared repo and your own private repo — for example
+        and send your username to whoever runs the group.</li>
+      <li><strong>Accept the invitation</strong> in GitHub's email.</li>
+      <li><strong>Get two repo names</strong> from them, e.g.
         <code>our-group/foodlog-data</code> and
-        <code>our-group/foodlog-private-anna</code> (the names may differ).
-        The next step only works after this, because GitHub shows the repos
-        only once you have access.</li>
-      <li><strong>Create your token</strong> — a password just for this app
-        (on github.com, a "fine-grained personal access token"):
-        <ol id="welcome-token-steps" class="welcome-substeps"></ol>
-        The same steps are also in the app under <strong>Settings → Data repo
-        &amp; token → "What is this and how do I get one?"</strong> (below the
-        Personal access token field).</li>
-      <li>In <strong>Settings → Data repo &amp; token</strong>: enter both repos
-        and the token → <strong>Save settings</strong>. Then choose the
-        nickname your friends will see.</li>
+        <code>our-group/foodlog-private-anna</code>.</li>
+      <li><strong>Create a token:</strong> see Settings → Data repo &amp; token →
+        "What is this and how do I get one?"</li>
+      <li><strong>Settings → Data repo &amp; token:</strong> enter both repos
+        and the token → Save settings. Then set your nickname.</li>
     </ol>
-    <p class="hint">
-      Already using Foodlog on another device? Enter the same two repos and a
-      token here. Your token stays only in this browser; Foodlog has no server
-      of its own and only talks to GitHub and OpenStreetMap.
-    </p>
+    <p class="hint">Your token stays only in this browser.</p>
     <div class="form-actions">
       <button type="button" id="btn-welcome-settings">Open Settings</button>
     </div>
@@ -251,7 +234,7 @@
             need a free <strong>GitHub account</strong> (github.com → Sign up)
             and an invitation to the Foodlog organization from whoever runs it.
           </p>
-          <ol id="token-steps">
+          <ol>
             <li>On github.com: your profile picture → <strong>Settings</strong> →
               <strong>Developer settings</strong> (at the bottom) →
               <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> →
