@@ -54,12 +54,18 @@
       <li><strong>Accept the invitation:</strong> they invite you to their
         GitHub organization, and GitHub sends you an email →
         <strong>Join</strong>.</li>
-      <li><strong>Wait for two names</strong> from them: the group's shared
-        repo and your own private repo — for example
+      <li><strong>Wait until they've given you access</strong> and sent you two
+        names: the group's shared repo and your own private repo — for example
         <code>our-group/foodlog-data</code> and
-        <code>our-group/foodlog-private-anna</code> (the names may differ).</li>
-      <li><strong>Create your token</strong> — a password just for this app.
-        Settings explains how, step by step.</li>
+        <code>our-group/foodlog-private-anna</code> (the names may differ).
+        The next step only works after this, because GitHub shows the repos
+        only once you have access.</li>
+      <li><strong>Create your token</strong> — a password just for this app
+        (on github.com, a "fine-grained personal access token"):
+        <ol id="welcome-token-steps" class="welcome-substeps"></ol>
+        The same steps are also in the app under <strong>Settings → Data repo
+        &amp; token → "What is this and how do I get one?"</strong> (below the
+        Personal access token field).</li>
       <li>In <strong>Settings → Data repo &amp; token</strong>: enter both repos
         and the token → <strong>Save settings</strong>. Then choose the
         nickname your friends will see.</li>
@@ -245,7 +251,7 @@
             need a free <strong>GitHub account</strong> (github.com → Sign up)
             and an invitation to the Foodlog organization from whoever runs it.
           </p>
-          <ol>
+          <ol id="token-steps">
             <li>On github.com: your profile picture → <strong>Settings</strong> →
               <strong>Developer settings</strong> (at the bottom) →
               <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> →
@@ -256,8 +262,9 @@
               the shared data repo and your own private repo.</li>
             <li><strong>Permissions</strong> → Repository permissions →
               <strong>Contents: Read and write</strong>. Nothing else.</li>
-            <li><strong>Generate token</strong>, copy it and paste it above. If
-              GitHub says it's waiting for approval, ask the organization's owner.</li>
+            <li><strong>Generate token</strong>, copy it and paste it into the
+              <strong>Personal access token</strong> field in Settings. If GitHub
+              says it's waiting for approval, ask the organization's owner.</li>
           </ol>
           <p>The token stays only in this browser. Never send it to anyone.</p>
         </details>

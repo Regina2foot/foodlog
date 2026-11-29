@@ -1330,3 +1330,13 @@ tbody tr:hover {
 .welcome code {
   overflow-wrap: anywhere;
 }
+
+.welcome-substeps {
+  margin: 0.4rem 0;
+  padding-left: 1.1rem;
+  list-style: lower-alpha;
+}
+
+.welcome-substeps li {
+  margin-bottom: 0.3rem;
+}

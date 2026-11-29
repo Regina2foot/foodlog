@@ -69,7 +69,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29f";
+const APP_VERSION = "2026-11-29g";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -1924,6 +1924,10 @@ function refreshWelcome() {
 }
 
 function initWelcome() {
+  // Step 4 shows the token steps from Settings' "What is this…?" (one text).
+  const steps = document.getElementById("token-steps");
+  const target = document.getElementById("welcome-token-steps");
+  for (const item of steps.children) target.appendChild(item.cloneNode(true));
   document.getElementById("btn-welcome-settings").addEventListener("click", () => {
     showTab("settings");
     document.getElementById("section-repo").open = true;

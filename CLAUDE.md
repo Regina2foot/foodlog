@@ -427,9 +427,13 @@ save (Section 9.9); entries of tags no longer in use may stay.
   of the list — what Foodlog is, what's shared and what stays private, and
   the friend's five steps in their real order (GitHub account and send
   the username to whoever runs the group, accept the invitation, get the
-  two repo names from the owner — "names may differ", create a token,
-  enter it all in Settings) with **Open Settings** (opens Data repo &
-  token and its token help). Generic, no names, since the app is public;
+  two repo names from the owner — "names may differ"; only then the
+  token, since GitHub lists the repos only once the friend has access;
+  create a token, enter it all in Settings) with **Open Settings** (opens
+  Data repo & token and its token help). Step 4 contains the token steps
+  themselves, copied at start-up from Settings' "What is this and how do I
+  get one?" list (`#token-steps`, one text to maintain), and says where
+  that explanation is in Settings. Generic, no names, since the app is public;
   so the app link alone is enough to send a friend
 - **Phone back button**: the list is the "home" history entry; opening a
   restaurant or another tab adds exactly one entry (further navigation
