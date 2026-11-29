@@ -68,7 +68,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29d";
+const APP_VERSION = "2026-11-29e";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -2095,14 +2095,18 @@ function initSortControls() {
 // Asks the app's own site (GitHub Pages, same origin — no other service)
 // which APP_VERSION is live, bypassing the browser cache. Silent on
 // failure: being offline isn't worth an error message here.
+// Shows the update banner if the live app.js has another version. Returns
+// true (newer version), false (up to date) or null (couldn't check).
 async function checkForAppUpdate() {
   try {
     const response = await fetch("js/app.js", { cache: "no-store" });
-    if (!response.ok) return;
+    if (!response.ok) return null;
     const live = (await response.text()).match(/const APP_VERSION = "([^"]+)"/)?.[1];
     els.updateBanner.hidden = !live || live === APP_VERSION;
+    return live ? live !== APP_VERSION : null;
   } catch {
     // offline or similar — try again on the next refresh
+    return null;
   }
 }
 
@@ -2123,13 +2127,23 @@ async function updateApp() {
 
 function initToolbar() {
   els.updateButton.addEventListener("click", updateApp);
-  els.refreshButton.addEventListener("click", () => {
-    checkForAppUpdate();
-    if (!hasCompleteSettings()) {
-      setStatus(els.statusMessage, "Set your data repo and token in Settings first.", true);
+  els.refreshButton.addEventListener("click", async () => {
+    if (hasCompleteSettings()) {
+      checkForAppUpdate();
+      loadData();
       return;
     }
-    loadData();
+    // Before setup there's no data to load — only the app itself to check.
+    setStatus(els.statusMessage, "Checking for a new app version…");
+    const newer = await checkForAppUpdate();
+    setStatus(
+      els.statusMessage,
+      newer
+        ? "A new version of the app is available — tap Update now."
+        : newer === false
+          ? `The app is up to date (version ${APP_VERSION}). Nothing to load yet — finish the setup steps below first.`
+          : "Couldn't check for a new app version (offline?). Nothing to load yet — finish the setup steps below first."
+    );
   });
   els.exportButton.addEventListener("click", () => {
     if (doc.restaurants.length === 0) {

@@ -886,6 +886,9 @@ for friends. The code stays as described below; setting the constant to
   file the page loaded (from the Resource Timing API, so there's no file
   list to maintain) and reloads. Relies on the exact line
   `const APP_VERSION = "…";` in `app.js`
+- Before setup (no repo/token) ↻ only checks for a new app version and
+  says so ("up to date (version …) — nothing to load yet"), never an
+  error
 
 ### 9.15 Saving and write conflicts
 
