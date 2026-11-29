@@ -857,9 +857,11 @@ for friends. The code stays as described below; setting the constant to
 - Under the token field a collapsible **"What is this and how do I get
   one?"** for friends: a token is like a password just for this app; a
   free GitHub account and an invitation to the organization are needed;
-  the five steps to create a fine-grained token (resource owner = the
-  organization, the shared and their private repo, Contents: read and
-  write); it stays in this browser
+  the steps to create a fine-grained token, one setting per line and
+  saying what to change ("Resource owner: it shows your own username —
+  change it to the group's organization, the part before the '/'"; Only
+  select repositories → both repos; Contents → Read and write); it stays
+  in this browser
 - **My nickname** (shown to friends next to my ratings): saved in the
   shared file's `people` (Section 8); a nickname someone else already
   uses (ignoring case) is refused — checked inside the save against the

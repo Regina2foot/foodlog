@@ -84,13 +84,14 @@ how do I get one?".
 1. On github.com: your profile picture → **Settings** → **Developer
    settings** (at the bottom) → **Personal access tokens** →
    **Fine-grained tokens** → **Generate new token**.
-2. Any name (e.g. "Foodlog"). **Resource owner: the organization** (not
-   your own account). Expiration: as you like — when it expires, the app
+2. Any name (e.g. "Foodlog"). **Resource owner:** it shows your own
+   username — **change it** to the organization (the part before the "/"
+   in the repo names). Expiration: as you like — when it expires, the app
    says the token was rejected and you simply make a new one.
 3. **Repository access**: "Only select repositories" → `foodlog-data` and
    your `foodlog-private-…` repo.
-4. **Permissions** → Repository permissions → **Contents: Read and write**.
-   Nothing else.
+4. **Permissions:** at **Contents**, choose **Read and write**. Leave
+   everything else as it is.
 5. **Generate token** and copy it. It may say it's waiting for approval.
 
 ### O3 — Approve the token
