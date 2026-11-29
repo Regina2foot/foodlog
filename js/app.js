@@ -69,7 +69,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29k";
+const APP_VERSION = "2026-11-29l";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -1359,6 +1359,8 @@ function renderTab(name) {
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
   }
+  // Settings has no tab, only the ⚙ button in the header.
+  document.getElementById("btn-settings").classList.toggle("active", name === "settings");
   for (const panel of document.querySelectorAll("[data-tab-panel]")) {
     panel.hidden = panel.dataset.tabPanel !== name;
   }
@@ -1385,6 +1387,7 @@ function initTabs() {
   for (const tab of document.querySelectorAll(".tab-bar .tab")) {
     tab.addEventListener("click", () => showTab(tab.dataset.tab));
   }
+  document.getElementById("btn-settings").addEventListener("click", () => showTab("settings"));
 }
 
 function setListView(view) {

@@ -19,14 +19,16 @@
 <body>
 <header class="app-header">
   <h1><img src="icons/logo.svg" alt="" width="28" height="28" class="app-logo" />Foodlog</h1>
+  <div class="header-actions">
   <button id="btn-refresh" type="button" class="icon-btn" aria-label="Refresh from data repo" title="Refresh from data repo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+  <button id="btn-settings" type="button" class="icon-btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M19.84 9.60 L22.83 10.09 L22.83 13.91 L19.84 14.40 L19.24 15.85 L21.01 18.31 L18.31 21.01 L15.85 19.24 L14.40 19.84 L13.91 22.83 L10.09 22.83 L9.60 19.84 L8.15 19.24 L5.69 21.01 L2.99 18.31 L4.76 15.85 L4.16 14.40 L1.17 13.91 L1.17 10.09 L4.16 9.60 L4.76 8.15 L2.99 5.69 L5.69 2.99 L8.15 4.76 L9.60 4.16 L10.09 1.17 L13.91 1.17 L14.40 4.16 L15.85 4.76 L18.31 2.99 L21.01 5.69 L19.24 8.15 Z M15.4 12 A3.4 3.4 0 1 0 8.6 12 A3.4 3.4 0 1 0 15.4 12 Z"/></svg></button>
+  </div>
 </header>
 
 <nav class="tab-bar" role="tablist">
   <button type="button" class="tab active" role="tab" data-tab="list" aria-selected="true">List</button>
   <button type="button" class="tab" role="tab" data-tab="map" aria-selected="false">Map</button>
   <button type="button" class="tab" role="tab" data-tab="new" aria-selected="false" aria-label="New rating">New</button>
-  <button type="button" class="tab" role="tab" data-tab="settings" aria-selected="false">Settings</button>
 </nav>
 
 <div id="status-message" class="hint status-line" role="status"></div>
@@ -52,9 +54,9 @@
       <li><strong>Get two repo names</strong> from them, e.g.
         <code>our-group/foodlog-data</code> and
         <code>our-group/foodlog-private-anna</code>.</li>
-      <li><strong>Create a token:</strong> see Settings → Data repo &amp; token →
-        "What is this and how do I get one?"</li>
-      <li><strong>Settings → Data repo &amp; token:</strong> enter both repos
+      <li><strong>Create a token:</strong> see ⚙ Settings (top right) → Data
+        repo &amp; token → "What is this and how do I get one?"</li>
+      <li><strong>⚙ Settings → Data repo &amp; token:</strong> enter both repos
         and the token → Save settings. Then set your nickname.</li>
     </ol>
     <p class="hint">Your token stays only in this browser.</p>

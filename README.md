@@ -78,8 +78,8 @@ GitHub sends an email ("… invited you to join …"); open it and **Join**.
 
 ### F3 — Create your token
 
-The app shows these steps too: Settings → Data repo & token → "What is
-this and how do I get one?".
+The app shows these steps too: ⚙ Settings (top right) → Data repo &
+token → "What is this and how do I get one?".
 
 1. On github.com: your profile picture → **Settings** → **Developer
    settings** (at the bottom) → **Personal access tokens** →
@@ -108,7 +108,7 @@ read/write → **Approve**.
 1. Open the app link. (On a phone you can add it to the home screen:
    Android Chrome menu → "Add to Home screen"; iPhone Safari share button →
    "Add to Home Screen".)
-2. **Settings** → **Data repo & token**:
+2. **⚙ Settings** (top right) → **Data repo & token**:
    - **Shared data repo**: `<organization>/foodlog-data`
    - **My private repo**: `<organization>/foodlog-private-<you>`
    - **Personal access token**: paste it
@@ -151,7 +151,8 @@ once; the ratings they shared stay. Their private repo can be deleted.
   rating (the meaning of each star is shown) or "haven't been yet". If it
   looks like a restaurant you already have, the app offers to add the
   visit there instead.
-- **Settings** (collapsible sections): data repos, token and nickname;
+- **⚙ Settings** (top right; collapsible sections): data repos, token
+  and nickname;
   **Export** (CSV, one row per visit); **Colour scheme** (Foodlog, light
   or dark);
   **Archive** (show closed restaurants as a third list); **Tags** (rename

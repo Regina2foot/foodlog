@@ -1330,3 +1330,15 @@ tbody tr:hover {
 .welcome code {
   overflow-wrap: anywhere;
 }
+
+/* Header: ↻ and the ⚙ Settings button (Settings has no tab). */
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn.active {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+  border-width: 2px;
+}

@@ -418,9 +418,13 @@ save (Section 9.9); entries of tags no longer in use may stay.
   capped at 900px wide). Everything must fit a ~360px-wide screen without
   sideways scrolling; don't block zooming to "fix" overflow — make content
   fit instead
-- Header: logo and a ↻ refresh icon (inline SVG, no icon library).
-  Tabs, one screen at a time: **List** (start tab) · **Map** · **New** ·
-  **Settings** (import and export live there, 9.13). A status line under the tab bar is
+- Header: logo, then top right a ↻ refresh icon and a ⚙ **Settings**
+  button (both inline SVG, no icon library; the gear is hand-drawn: one filled
+  shape with 8 teeth and a hole). Settings moved out of the tab bar 2026-11-29 (a tab
+  wasn't intuitive); the ⚙ is highlighted while Settings is open and it
+  behaves like a tab for the back button. Tabs, one screen at a time:
+  **List** (start tab) · **Map** · **New**. Import and export live in
+  Settings (9.13). A status line under the tab bar is
   visible on every tab; an update banner appears there when needed (9.14)
 - **Welcome page** (2026-11-29): while no data repo or token is set
   (`hasCompleteSettings`) — or the last load failed because of the setup
