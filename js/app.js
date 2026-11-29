@@ -59,9 +59,14 @@ import { renderTagManager, renderBulkTagEditor } from "./tagTools.js";
 import { createLocatePanel } from "./locateView.js";
 import { createRestorePanel } from "./restoreView.js";
 
+// Settings → "Import from Google Maps" (Section 9.11): hidden since
+// 2026-11 — it was for the owner's one-time move and is too complicated
+// for friends. The code stays; set this to true to bring it back.
+const SHOW_GOOGLE_IMPORT = false;
+
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-24b";
+const APP_VERSION = "2026-11-29a";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -1728,6 +1733,7 @@ function showImportReview(items, summary) {
 }
 
 function initImport() {
+  document.getElementById("section-import").hidden = !SHOW_GOOGLE_IMPORT;
   els.importFileInput.addEventListener("change", async () => {
     const file = els.importFileInput.files[0];
     if (!file) return;

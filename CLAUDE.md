@@ -764,6 +764,11 @@ save (Section 9.9); entries of tags no longer in use may stay.
 
 ### 9.11 Import from Google Maps (`googleImport.js`)
 
+**Hidden since 2026-11-29** (`SHOW_GOOGLE_IMPORT = false` in `app.js`):
+it was for the owner's one-time move to Foodlog and is too complicated
+for friends. The code stays as described below; setting the constant to
+`true` (and pushing) brings the Settings section back.
+
 - Google offers no API for saved lists, so the import takes a Google
   Takeout "Saved" export: one CSV per Maps list, picked in Settings →
   Import from Google Maps (step-by-step instructions shown there; the file
@@ -808,7 +813,8 @@ save (Section 9.9); entries of tags no longer in use may stay.
 
 - Settings is a list of collapsible sections (native `<details>`, 2026-11),
   all closed except "Data repo & token" while that isn't filled in:
-  **Data repo & token** · **Import from Google Maps** (9.11) · **Export
+  **Data repo & token** · **Import from Google Maps** (9.11, hidden for
+  now) · **Export
   (CSV)** (9.12) · **Archive** · **Tags** · **History**; the app version
   below them
 - **Shared data repo** (one field accepting `owner/repo`, a GitHub page
@@ -1052,8 +1058,12 @@ is still fine on a phone) and more people means more write conflicts
        re-checked on the fresh file). Names and the dropdowns only appear
        once a second person has rated something, so the single-user app
        looks as before
-6. [ ] Setup guide for friends (README), first friend invited; fold the
-       final state into Sections 5, 8, 9 and retire this plan
+6. [ ] Setup guide for friends (README, written 2026-11-29: "Joining
+       Foodlog with friends", steps alternating friend/owner, no names
+       — the owner sends org/repo names and the app link), first friend
+       invited (trial run: the owner's development account as test
+       friend); fold the final state into Sections 5, 8, 9 and retire
+       this plan
 
 ## 11. Decisions and ideas
 

@@ -9,7 +9,8 @@ framework.
 
 - This repo (public) contains only the app code, served for free via
   GitHub Pages.
-- Ratings are stored as JSON in a **separate, private** data repo, read and
+- Ratings are stored as JSON in a **separate, private** data repo (plus one
+  private repo per person for their wishlist, tags and notes), read and
   written at runtime through the GitHub Contents API.
 - Each person uses their own GitHub Personal Access Token, stored only in
   their own browser's `localStorage`.
@@ -20,38 +21,108 @@ framework.
   tracking. Your own location is only used when you tap ◎ or sort by
   distance, stays on your device and is never sent anywhere.
 
-## One-time setup (per person)
+## Joining Foodlog with friends — setup guide
 
-1. Get access to the private data repo (the app stores everything in a
-   `foodlog.json` file there and creates it on the first save) (ask
-   whoever owns it to invite you as a collaborator, or as an organization
-   member — see the project's `CLAUDE.md` Section 10 for why this
-   distinction matters).
-2. On GitHub, create a **fine-grained personal access token**:
-   - Repository access: only the data repo
-   - Permissions: **Contents: Read and write**
-3. Open the app (the GitHub Pages URL for this repo) and click **Settings**.
-   Enter:
-   - the data repo, as `owner/repo` — or just paste the repo's GitHub
-     link (a clone URL works too)
-   - your personal access token
-4. Click **Save settings**. The app will load the existing ratings.
+Foodlog's data lives in a GitHub **organization** run by one person (the
+"owner"). Everyone has their own GitHub account and their own key (a
+*token*). What each person shares and what stays private:
 
-Your token is stored only in your browser and never leaves it except in
-API calls to `api.github.com` for the data repo you entered. Use **Remove
-token** in Settings to clear it (e.g. on a shared computer).
+- **Shared with everyone in the group:** restaurants you rated and your
+  visits (rating, comment, date), shown with your nickname.
+- **Private, only for you:** your wishlist, your tags, your notes and your
+  tag colours — they live in your own private repo.
+- Honest caveat: the organization's owner can technically open every repo
+  in the organization, including private ones. Friends trust the owner
+  with that.
+
+The steps alternate between the friend (**F**) and the owner (**O**).
+
+### F1 — GitHub account
+
+Create a free account on [github.com](https://github.com) (Sign up), if you
+don't have one. Send the owner your **GitHub username**.
+
+### O1 — Invite
+
+Organization → **People** → **Invite member** → the friend's username →
+role **Member**.
+
+### F2 — Accept the invitation
+
+GitHub sends an email ("… invited you to join …"); open it and **Join**.
+(Or on github.com, via the notification bell.)
+
+### O2 — Give access (after F2)
+
+1. `foodlog-data` → **Settings** → **Collaborators and teams** → **Add
+   people** → the friend → role **Write**.
+2. Organization → **Repositories** → **New repository**: owner = the
+   organization, name `foodlog-private-<friend>`, **Private**, tick **Add a
+   README file** → Create. Then in that repo: **Settings** →
+   **Collaborators and teams** → **Add people** → the friend → **Write**.
+3. Send the friend: the **app link**, the shared repo
+   (`<organization>/foodlog-data`) and their private repo
+   (`<organization>/foodlog-private-<friend>`).
+
+### F3 — Create your token
+
+The app explains this too: Settings → Data repo & token → "What is this and
+how do I get one?".
+
+1. On github.com: your profile picture → **Settings** → **Developer
+   settings** (at the bottom) → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**.
+2. Any name (e.g. "Foodlog"). **Resource owner: the organization** (not
+   your own account). Expiration: as you like — when it expires, the app
+   says the token was rejected and you simply make a new one.
+3. **Repository access**: "Only select repositories" → `foodlog-data` and
+   your `foodlog-private-…` repo.
+4. **Permissions** → Repository permissions → **Contents: Read and write**.
+   Nothing else.
+5. **Generate token** and copy it. It may say it's waiting for approval.
+
+### O3 — Approve the token
+
+Organization → **Settings** → **Personal access tokens** → **Pending
+requests** → check it's limited to the friend's two repos with Contents
+read/write → **Approve**.
+
+### F4 — Set up the app
+
+1. Open the app link. (On a phone you can add it to the home screen:
+   Android Chrome menu → "Add to Home screen"; iPhone Safari share button →
+   "Add to Home Screen".)
+2. **Settings** → **Data repo & token**:
+   - **Shared data repo**: `<organization>/foodlog-data`
+   - **My private repo**: `<organization>/foodlog-private-<you>`
+   - **Personal access token**: paste it
+   - **Save settings** — the list loads.
+3. **My nickname**: the name your friends see next to your ratings →
+   **Save nickname**.
+
+Your token is stored only in this browser and only ever sent to
+`api.github.com`. **Remove token** in Settings clears it (e.g. on a shared
+computer). Never send your token to anyone, not even the owner.
+
+### Removing someone
+
+Organization → **People** → remove them. Their token stops working at
+once; the ratings they shared stay. Their private repo can be deleted.
 
 ## Using the app
 
 - **List**: one row per restaurant with its latest rating, in **Rated**
-  and **Wishlist** (places you haven't been to yet). Sort (also by
+  and **Wishlist** (places you haven't been to yet). When several people
+  rated a place, the average of each person's latest rating is shown
+  ("4.3★ (3)"); the **Person** dropdown shows just one person's ratings. Sort (also by
   distance from you), filter by tag or city, search by name, or show
   possible duplicates (grouped: same address, similar name, …). Tick rows to delete or
   merge them, or to add/remove tags on all of them at once (**Tags…**).
-- Tap a row for the **restaurant page**: all visits, a rating-over-time
-  chart, location, two Google Maps buttons (by address, and by the link
-  saved from an import — to compare them), and **Edit restaurant**
-  (name, tags, note, archive, delete).
+- Tap a row for the **restaurant page**: everyone's visits (you can only
+  change your own), a rating-over-time chart, location, Google Maps
+  buttons, **Add to my wishlist** for places friends rated, and **Edit
+  restaurant** (name, tags, note, archive, delete — not when friends
+  rated it). **🔒 Private / 👥 Shared** switches whether friends see it.
 - **Map**: your restaurants as dots in their tag colours (solid = rated,
   ring = wishlist); filter by stars and tags; ◎ shows where you are; a
   restaurant's popup has **Navigate** (directions in Google Maps). Search
@@ -64,8 +135,8 @@ token** in Settings to clear it (e.g. on a shared computer).
   rating (the meaning of each star is shown) or "haven't been yet". If it
   looks like a restaurant you already have, the app offers to add the
   visit there instead.
-- **Settings** (collapsible sections): data repo and token; **Import from
-  Google Maps** (Google Takeout CSV); **Export** (CSV, one row per visit);
+- **Settings** (collapsible sections): data repos, token and nickname;
+  **Export** (CSV, one row per visit);
   **Archive** (show closed restaurants as a third list); **Tags** (rename
   or delete a tag everywhere); **History** (every save is a version —
   bring back deleted restaurants, or restore a whole older state).
@@ -93,9 +164,10 @@ Plain HTML/CSS/JavaScript, split into ES modules under `js/`:
 - `maps.js` – Google Maps link handling and validation
 - `history.js` – the restaurant page (visits, rating chart, edit forms)
 - `settings.js` – local (localStorage) runtime settings
-- `googleImport.js` – Google Takeout CSV import
+- `files.js` – the shared and the private file: merging, routing, the one-time move
+- `googleImport.js` – Google Takeout CSV import (hidden in the app for now)
 - `duplicates.js` – duplicate detection (same Google place / similar name)
-- `tagColors.js` – one distinct colour per tag (computed, not stored)
+- `tagColors.js` – one distinct colour per tag (stored once assigned)
 - `tagTools.js` – renaming/deleting tags and the bulk tag panel
 - `mapView.js` – the Map tab (Leaflet + OpenStreetMap tiles)
 - `geo.js` – place search / lookup of a tapped spot (Nominatim)
