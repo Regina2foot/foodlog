@@ -92,9 +92,9 @@ this and how do I get one?".
    click **Select repositories** and tick both: `foodlog-data` and your
    `foodlog-private-…` repo.
 6. Click **+ Add permissions**, search for **Contents** and select it.
-   Contents now appears in the permissions list; in its dropdown, change
+7. Contents now appears in the permissions list: in its dropdown, change
    **Read-only** to **Read and write**.
-7. Click **Generate token**, copy it and keep it safe (GitHub shows it only
+8. Click **Generate token**, copy it and keep it safe (GitHub shows it only
    once). Wait until the owner has approved it (O3).
 
 ### O3 — Approve the token
