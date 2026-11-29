@@ -35,6 +35,15 @@ Foodlog's data lives in a GitHub **organization** run by one person (the
   in the organization, including private ones. Friends trust the owner
   with that.
 
+The repo names used below — `foodlog-data` for the shared repo and
+`foodlog-private-<name>` for each person's private repo — are just the
+examples this group uses; they could be called anything, because everyone
+types the names into the app's Settings.
+
+**Friends don't need this page:** the app link itself shows a welcome page
+with their steps for as long as Foodlog isn't set up in their browser. Just
+send them the link.
+
 The steps alternate between the friend (**F**) and the owner (**O**).
 
 ### F1 — GitHub account
@@ -55,7 +64,10 @@ GitHub sends an email ("… invited you to join …"); open it and **Join**.
 ### O2 — Give access (after F2)
 
 1. `foodlog-data` → **Settings** → **Collaborators and teams** → **Add
-   people** → the friend → role **Write**.
+   people** → the friend → role **Write** (not Admin, which would let them
+   change the repo's settings, add people or delete it). As organization
+   owner you automatically have admin rights on every repo, whatever the
+   list shows for you.
 2. Organization → **Repositories** → **New repository**: owner = the
    organization, name `foodlog-private-<friend>`, **Private**, tick **Add a
    README file** → Create. Then in that repo: **Settings** →

@@ -68,7 +68,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29b";
+const APP_VERSION = "2026-11-29c";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -1318,7 +1318,8 @@ function showList() {
   detailId = null;
   detailUi = closedDetailUi();
   els.detailPanel.hidden = true;
-  els.listPanel.hidden = false;
+  // Before setup, the welcome page stands in for the list.
+  els.listPanel.hidden = !hasCompleteSettings();
 }
 
 function initDetailView() {
@@ -1886,6 +1887,7 @@ function initSettingsPanel() {
     }
     els.tokenInput.value = "";
     updateSettingsStatus();
+    refreshWelcome();
     await resolveCurrentUser();
     if (hasCompleteSettings()) {
       await loadData();
@@ -1896,7 +1898,25 @@ function initSettingsPanel() {
     removeToken();
     els.tokenInput.value = "";
     updateSettingsStatus();
+    refreshWelcome();
   });
+}
+
+// Without a repo and token the List tab shows the welcome page with the
+// steps for joining (so the app link alone is enough to send a friend).
+function refreshWelcome() {
+  const needed = !hasCompleteSettings();
+  document.getElementById("welcome-panel").hidden = !needed;
+  els.listPanel.hidden = needed || !els.detailPanel.hidden;
+}
+
+function initWelcome() {
+  document.getElementById("btn-welcome-settings").addEventListener("click", () => {
+    showTab("settings");
+    document.getElementById("section-repo").open = true;
+    document.querySelector(".token-help").open = true;
+  });
+  refreshWelcome();
 }
 
 function updateSettingsStatus() {
@@ -2125,6 +2145,7 @@ async function init() {
   initTabs();
   initPickers();
   initSettingsPanel();
+  initWelcome();
   initThemeChoice();
   initImport();
   initMapPicking();
@@ -2142,7 +2163,7 @@ async function init() {
   refreshList();
   checkForAppUpdate();
   if (!hasCompleteSettings()) {
-    setStatus(els.statusMessage, "Set your data repo and token in Settings → Data repo & token to sync.");
+    setStatus(els.statusMessage, "Not set up yet — see the steps below.");
     return;
   }
   await resolveCurrentUser();

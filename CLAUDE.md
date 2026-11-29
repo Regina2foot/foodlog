@@ -422,6 +422,14 @@ save (Section 9.9); entries of tags no longer in use may stay.
   Tabs, one screen at a time: **List** (start tab) · **Map** · **New** ·
   **Settings** (import and export live there, 9.13). A status line under the tab bar is
   visible on every tab; an update banner appears there when needed (9.14)
+- **Welcome page** (2026-11-29): while no data repo or token is set
+  (`hasCompleteSettings`), the List tab shows "Welcome to Foodlog" instead
+  of the list — what Foodlog is, what's shared and what stays private, and
+  the friend's five steps (GitHub account, accept the invitation, get the
+  two repo names from the owner — "names may differ", create a token,
+  enter it all in Settings) with **Open Settings** (opens Data repo &
+  token and its token help). Generic, no names, since the app is public;
+  so the app link alone is enough to send a friend
 - **Phone back button**: the list is the "home" history entry; opening a
   restaurant or another tab adds exactly one entry (further navigation
   replaces it), so back returns to the list, and back from the list leaves

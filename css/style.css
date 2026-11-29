@@ -1313,3 +1313,20 @@ tbody tr:hover {
 .token-help li {
   margin-bottom: 0.3rem;
 }
+
+/* List tab before setup: the welcome page with the steps for joining. */
+.welcome ol {
+  padding-left: 1.2rem;
+}
+
+.welcome li {
+  margin-bottom: 0.5rem;
+}
+
+.welcome a {
+  color: inherit;
+}
+
+.welcome code {
+  overflow-wrap: anywhere;
+}
