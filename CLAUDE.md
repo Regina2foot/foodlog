@@ -857,11 +857,13 @@ for friends. The code stays as described below; setting the constant to
 - Under the token field a collapsible **"What is this and how do I get
   one?"** for friends: a token is like a password just for this app; a
   free GitHub account and an invitation to the organization are needed;
-  the steps to create a fine-grained token, one setting per line and
-  saying what to change ("Resource owner: it shows your own username —
-  change it to the group's organization, the part before the '/'"; Only
-  select repositories → both repos; Contents → Read and write); it stays
-  in this browser
+  eight short steps to create a fine-grained token, written with the
+  user 2026-11-29 to match GitHub's form: open Generate new token; write
+  a Token name; select the organization as Resource owner in the
+  dropdown; set an expiration; set Only select repositories → Select
+  repositories → tick both; + Add permissions → Contents → Read and
+  write; Generate token, keep it, wait for approval; paste it into the
+  Personal access token field. It stays in this browser
 - **My nickname** (shown to friends next to my ratings): saved in the
   shared file's `people` (Section 8); a nickname someone else already
   uses (ignoring case) is refused — checked inside the save against the

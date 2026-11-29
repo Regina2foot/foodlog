@@ -78,23 +78,23 @@ GitHub sends an email ("… invited you to join …"); open it and **Join**.
 
 ### F3 — Create your token
 
-The app explains this too: Settings → Data repo & token → "What is this and
-how do I get one?".
+The app shows these steps too: Settings → Data repo & token → "What is
+this and how do I get one?".
 
 1. On github.com: your profile picture → **Settings** → **Developer
    settings** (at the bottom) → **Personal access tokens** →
    **Fine-grained tokens** → **Generate new token**.
-2. **Token name:** set anything, e.g. "Foodlog". **Resource owner:** it
-   shows your own username — **set** it to the organization (the part
-   before the "/" in the repo names). **Expiration:** set any date — when
-   it expires, the app says the token was rejected and you simply make a
-   new one.
-3. **Repository access:** **set** it to "Only select repositories". Then
+2. Write anything into **Token name**, e.g. "Foodlog".
+3. **Resource owner:** select the organization in the dropdown menu.
+4. **Expiration:** set any date you like (when it expires, the app says
+   the token was rejected and you simply make a new one).
+5. **Repository access:** **set** it to "Only select repositories". Then
    click **Select repositories** and tick both: `foodlog-data` and your
    `foodlog-private-…` repo.
-4. **Permissions:** **set** **Contents** to **Read and write**. Leave
-   everything else as it is.
-5. **Generate token** and copy it. It may say it's waiting for approval.
+6. Click **+ Add permissions**, search for **Contents** and select it. In
+   the line that appears, set it to **Read and write**.
+7. Click **Generate token**, copy it and keep it safe (GitHub shows it only
+   once). Wait until the owner has approved it (O3).
 
 ### O3 — Approve the token
 
