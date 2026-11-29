@@ -489,7 +489,7 @@ save (Section 9.9); entries of tags no longer in use may stay.
   number, "4.3★ (3)" (average of each person's *latest* rating · people;
   `buildRatingDisplay`). Sorting by rating and the map's star chips use
   it (rounded for the chips). A **Person** dropdown next to City
-  (Everyone · Me · each person by nickname; only once a second person has
+  (Everyone · "<my nickname> (me)" · each person by nickname; only once a second person has
   rated something, not in Wishlist): one person = only the places they
   rated, with their latest rating, date and comment
   (`withShownRating` in `data.js`). Shared with the map's dropdown
@@ -550,9 +550,11 @@ save (Section 9.9); entries of tags no longer in use may stay.
   **Archive (closed)** or **Unarchive (open again)** (no confirmation,
   9.10) / **Delete restaurant** (confirmation; deletes its visits too)
 - Rating-over-time chart (hand-rolled SVG: 0–5★ axis, visit dates, only
-  when there are visits)
+  when there are visits) — **hidden since 2026-11-29** (too complicated
+  for now; `SHOW_RATING_CHART = false` in `history.js`, code kept)
 - **Several people** (2026-11): a line with each person's latest rating
-  and the average ("Me 5★ · Anna 4★ — average 4.5★") when 2+ rated it;
+  and the average ("Max (me) 5★ · Anna 4★ — average 4.5★") when 2+ rated
+  it — my own name is always my nickname (or login) plus "(me)";
   each visit card shows whose it is; **Edit/Delete only on my own
   visits** (also checked when saving); **Delete restaurant** is disabled
   (with the reason) when friends have rated it — archive instead; on a
@@ -858,7 +860,9 @@ for friends. The code stays as described below; setting the constant to
   write); it stays in this browser
 - **My nickname** (shown to friends next to my ratings): saved in the
   shared file's `people` (Section 8); a nickname someone else already
-  uses is refused
+  uses (ignoring case) is refused — checked inside the save against the
+  shared file as just loaded from GitHub (`nicknameTaken`), so no reload
+  is needed; friends see the new name on their next load or ↻
 - With a private repo and old data still in the shared one: the one-time
   **Move to my private repo** box (Section 10.4)
 - **Archive** checkbox (9.10) and **Tags** (9.9)

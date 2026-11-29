@@ -143,6 +143,12 @@ export function cleanNickname(name) {
   return String(name || "").replace(/\s+/g, " ").trim().slice(0, MAX_NICKNAME);
 }
 
+// Whether someone else already uses this nickname (ignoring case).
+export function nicknameTaken(doc, login, name) {
+  const wanted = cleanNickname(name).toLowerCase();
+  return Boolean(wanted) && [...nicknamesOf(doc)].some(([other, nick]) => other !== login && nick.toLowerCase() === wanted);
+}
+
 export function setNickname(doc, login, name) {
   const people = nicknamesOf(doc);
   const clean = cleanNickname(name);

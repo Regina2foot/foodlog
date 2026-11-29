@@ -9,6 +9,10 @@ import { hasLocation } from "./data.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+// The rating-over-time chart is hidden since 2026-11-29 (too complicated
+// for now); the code stays — set this to true to bring it back.
+const SHOW_RATING_CHART = false;
+
 function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
   Object.assign(node, props);
@@ -418,7 +422,7 @@ export function renderRestaurantDetail(container, restaurant, callbacks, ui, all
     );
   }
 
-  if (restaurant.visits.length > 0) {
+  if (SHOW_RATING_CHART && restaurant.visits.length > 0) {
     const chartContainer = el("div", { className: "chart-container" });
     chartContainer.appendChild(buildHistoryChart(restaurant.visits));
     container.appendChild(chartContainer);

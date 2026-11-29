@@ -26,6 +26,7 @@ import {
   personOf,
   nicknamesOf,
   setNickname,
+  nicknameTaken,
   cleanNickname,
   DATA_FILE,
 } from "./data.js";
@@ -68,7 +69,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29e";
+const APP_VERSION = "2026-11-29f";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -852,9 +853,13 @@ function myPersonKey() {
   return personOf(null, currentUser);
 }
 
-// A person's name as shown: "Me", their nickname, or their GitHub login.
+// A person's name as shown: their nickname, else their GitHub login; mine
+// with "(me)" after it ("Anna (me)", or just "Me" while my login is unknown).
 function nameOf(login) {
-  if (isMine(login) || login === myPersonKey()) return "Me";
+  if (isMine(login) || login === myPersonKey()) {
+    if (!currentUser) return "Me";
+    return `${nicknamesOf(doc).get(currentUser) || currentUser} (me)`;
+  }
   return nicknamesOf(doc).get(login) || login;
 }
 
@@ -891,19 +896,27 @@ function refreshNicknameForm() {
   }
 }
 
+// Checked against the shared file as it is on GitHub right now (writeFile
+// loads it fresh), so a name a friend took meanwhile is caught too. The
+// new nickname is saved there at once; friends see it on their next load.
 async function saveNickname() {
   const name = cleanNickname(els.nicknameInput.value);
-  const taken = [...nicknamesOf(files.shared.doc)].some(
-    ([login, other]) => login !== currentUser && other.toLowerCase() === name.toLowerCase()
-  );
-  if (name && taken) {
-    setStatus(els.settingsStatus, `Someone else is already called "${name}" — please choose another nickname.`, true);
-    return;
-  }
   setStatus(els.settingsStatus, "Saving…");
+  let taken = false;
   try {
-    await writeFile("shared", (d) => setNickname(d, currentUser, name), { message: "Set my nickname" });
+    await writeFile(
+      "shared",
+      (d) => {
+        taken = nicknameTaken(d, currentUser, name);
+        return taken ? d : setNickname(d, currentUser, name);
+      },
+      { message: "Set my nickname" }
+    );
     refreshList();
+    if (taken) {
+      setStatus(els.settingsStatus, `Someone else is already called "${name}" — please choose another nickname.`, true);
+      return;
+    }
     refreshNicknameForm();
     setStatus(els.settingsStatus, name ? `Saved — friends see you as "${name}".` : "Nickname removed — friends see your GitHub login.");
   } catch (err) {
