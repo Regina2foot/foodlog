@@ -89,8 +89,9 @@ how do I get one?".
    before the "/" in the repo names). **Expiration:** set any date — when
    it expires, the app says the token was rejected and you simply make a
    new one.
-3. **Repository access:** **set** it to "Only select repositories", then
-   select `foodlog-data` and your `foodlog-private-…` repo.
+3. **Repository access:** **set** it to "Only select repositories". Then
+   click **Select repositories** and tick both: `foodlog-data` and your
+   `foodlog-private-…` repo.
 4. **Permissions:** **set** **Contents** to **Read and write**. Leave
    everything else as it is.
 5. **Generate token** and copy it. It may say it's waiting for approval.
