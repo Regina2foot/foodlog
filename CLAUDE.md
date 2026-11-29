@@ -233,6 +233,8 @@ extensions are easy, rather than requiring larger rewrites.
   - `duplicates.js` — place-ID extraction and name matching for duplicate
     detection (Section 9.8)
   - `tagColors.js` — distinct per-tag colours (Section 9.9)
+  - `theme.js` — applies the colour scheme before the page draws (a
+    plain script, not a module; Section 9.1)
   - `tagTools.js` — Settings "Tags" list (rename/delete) and the bulk
     "Tags…" panel (Section 9.9); the data changes are in `data.js`
   - `mapView.js` — the Map tab (Leaflet + OSM tiles, Section 9.5); not to
@@ -425,11 +427,21 @@ save (Section 9.9); entries of tags no longer in use may stay.
   replaces it), so back returns to the list, and back from the list leaves
   the app. In-app "back to list" actions use `history.back()` so history
   stays in step
-- **Look** (2026-11): wine-red text (`#722f37`) on butter yellow
-  (`#fdf0b2`), light cream (`#fff9dd`) for input fields, buttons and map
-  popups; filled stars, lines and danger buttons in wine red. Defined as
-  CSS variables at the top of `style.css`; always this light theme (no
-  dark mode). Logo (`icons/logo.svg`): a wine-red fork and a pair of
+- **Look** (2026-11): three colour schemes, chosen in Settings → Colour
+  scheme, per device (`localStorage` `foodlog_theme`):
+  - **Foodlog** (default): wine-red text (`#722f37`) on butter yellow
+    (`#fdf0b2`), light cream (`#fff9dd`) for input fields, buttons and
+    map popups; filled stars, lines and danger buttons in wine red
+  - **Light**: black text on white, gold stars, red danger buttons
+  - **Dark**: white text on black (`#121212`), gold stars, red danger
+    buttons
+  Each is a set of CSS variables per `:root[data-theme=…]` at the top of
+  `style.css` (`--text`, `--bg`, `--surface`, `--border`, `--accent`,
+  `--star-*`, `--danger-*`, `--error`, `--map-btn-text`). `js/theme.js`, a
+  plain script in `<head>`, sets `data-theme` (and the browser bar colour)
+  before the page is drawn, so it never flashes the wrong colours; the
+  phone's own dark mode is not followed. Map tiles and markers look the
+  same in every scheme. Logo (`icons/logo.svg`): a wine-red fork and a pair of
   chopsticks standing side by side on butter yellow; the PNG icons and `favicon.ico` are rendered
   from it (home-screen icons square, as phones round them themselves;
   plus `icon-maskable-*.png`, `"purpose": "maskable"` in the manifest,
@@ -815,7 +827,8 @@ for friends. The code stays as described below; setting the constant to
   all closed except "Data repo & token" while that isn't filled in:
   **Data repo & token** · **Import from Google Maps** (9.11, hidden for
   now) · **Export
-  (CSV)** (9.12) · **Archive** · **Tags** · **History**; the app version
+  (CSV)** (9.12) · **Archive** · **Colour scheme** (9.1) · **Tags** ·
+  **History**; the app version
   below them
 - **Shared data repo** (one field accepting `owner/repo`, a GitHub page
   link or a clone URL — `parseRepoInput`; unparseable input is rejected;
@@ -1118,7 +1131,7 @@ is still fine on a phone) and more people means more write conflicts
   through `location.js` (Geolocation API, needs HTTPS — GitHub Pages is)
 - `localStorage` keys: `foodlog_owner`, `foodlog_repo`, `foodlog_token`,
   `foodlog_private_owner`, `foodlog_private_repo`, `foodlog_locate_area`,
-  `foodlog_show_archived`
+  `foodlog_show_archived`, `foodlog_theme`
 - Local testing: `python3 -m http.server` in the project folder (ES
   modules don't load from `file://`)
 - **How Claude Code checks changes here** (no Node, no browser on this

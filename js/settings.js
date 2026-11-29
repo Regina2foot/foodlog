@@ -58,6 +58,21 @@ export function saveShowArchived(show) {
   else localStorage.removeItem(KEY_SHOW_ARCHIVED);
 }
 
+// Colour scheme (Section 9.1): "foodlog" (default), "light" or "dark".
+// js/theme.js reads the same key before the page is drawn.
+const KEY_THEME = "foodlog_theme";
+export const THEMES = ["foodlog", "light", "dark"];
+
+export function getTheme() {
+  const saved = localStorage.getItem(KEY_THEME);
+  return THEMES.includes(saved) ? saved : "foodlog";
+}
+
+export function saveTheme(theme) {
+  if (theme === "foodlog") localStorage.removeItem(KEY_THEME);
+  else if (THEMES.includes(theme)) localStorage.setItem(KEY_THEME, theme);
+}
+
 // Last area typed into "Find locations" (Section 9.7) — only suggested
 // next time, never hardcoded.
 const KEY_LOCATE_AREA = "foodlog_locate_area";

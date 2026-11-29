@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="theme-color" content="#722f37" />
+<script src="js/theme.js"></script>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Foodlog" />
 </head>
@@ -311,6 +312,16 @@
         Archived ones keep all their visits but never show on the map, and only
         appear in the list when this is ticked.
       </p>
+    </details>
+
+    <details class="settings-section" id="section-theme">
+      <summary>Colour scheme</summary>
+      <div class="theme-choices" role="radiogroup" aria-label="Colour scheme">
+        <label class="checkbox-label"><input type="radio" name="theme" value="foodlog" /> Foodlog — wine red on butter yellow</label>
+        <label class="checkbox-label"><input type="radio" name="theme" value="light" /> Light — black on white</label>
+        <label class="checkbox-label"><input type="radio" name="theme" value="dark" /> Dark — white on black</label>
+      </div>
+      <p class="hint">Only for this device.</p>
     </details>
 
     <details class="settings-section" id="section-tags">

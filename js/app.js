@@ -42,6 +42,8 @@ import {
   saveLocateArea,
   getShowArchived,
   saveShowArchived,
+  getTheme,
+  saveTheme,
   savePrivateRepo,
   hasPrivateRepo,
 } from "./settings.js";
@@ -66,7 +68,7 @@ const SHOW_GOOGLE_IMPORT = false;
 
 // Bump on every change that gets pushed, so a device still running a
 // cached older app.js is easy to spot (shown at the bottom of Settings).
-const APP_VERSION = "2026-11-29a";
+const APP_VERSION = "2026-11-29b";
 
 // Phones have no visible error console; surface anything uncaught in the
 // status line instead of failing silently.
@@ -1373,6 +1375,20 @@ function setListView(view) {
   refreshList();
 }
 
+// Settings → Colour scheme: applied at once (js/theme.js), per device.
+function initThemeChoice() {
+  const radios = [...document.querySelectorAll('input[name="theme"]')];
+  const current = getTheme();
+  for (const radio of radios) {
+    radio.checked = radio.value === current;
+    radio.addEventListener("change", () => {
+      if (!radio.checked) return;
+      saveTheme(radio.value);
+      window.foodlogApplyTheme?.(radio.value);
+    });
+  }
+}
+
 function initViewToggle() {
   els.viewVisitedButton.addEventListener("click", () => setListView("visited"));
   els.viewWishlistButton.addEventListener("click", () => setListView("wishlist"));
@@ -2109,6 +2125,7 @@ async function init() {
   initTabs();
   initPickers();
   initSettingsPanel();
+  initThemeChoice();
   initImport();
   initMapPicking();
   initLocatePanel();

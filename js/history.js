@@ -101,7 +101,7 @@ export function buildHistoryChart(visits) {
     0,
     5,
     rated.map((v) => v.rating),
-    "#722f37"
+    "currentColor" // the scheme's text colour
   );
 
   // Date labels under the x-axis; thinned out so they never overlap.

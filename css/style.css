@@ -1,15 +1,55 @@
-:root {
-  /* Theme (2026-11): wine-red text on butter yellow, always (no dark mode). */
+:root,
+:root[data-theme="foodlog"] {
+  /* Colour schemes (Settings → Colour scheme, 2026-11; js/theme.js sets
+     data-theme). Foodlog (default): wine-red text on butter yellow. */
   color-scheme: light;
-  --wine: #722f37;
-  --butter: #fdf0b2;
-  --cream: #fff9dd; /* input fields and buttons */
+  --text: #722f37;
+  --bg: #fdf0b2;
+  --surface: #fff9dd; /* input fields, buttons, map popups */
   --border: rgba(114, 47, 55, 0.35);
-  --accent: var(--wine);
+  --accent: #722f37;
   --bg-panel: rgba(114, 47, 55, 0.06);
-  --star-filled: var(--wine);
+  --star-filled: #722f37;
   --star-empty: rgba(114, 47, 55, 0.2);
-  accent-color: var(--wine); /* checkboxes */
+  --danger-bg: #722f37;
+  --danger-text: #fdf0b2;
+  --error: #c0392b;
+  --map-btn-text: #722f37;
+  accent-color: var(--accent); /* checkboxes, radio buttons */
+}
+
+/* Light: black text on white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --text: #1f1f1f;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --border: #c8c8c8;
+  --accent: #1f1f1f;
+  --bg-panel: rgba(0, 0, 0, 0.04);
+  --star-filled: #ffb400;
+  --star-empty: #d8d8d8;
+  --danger-bg: #c0392b;
+  --danger-text: #ffffff;
+  --error: #c0392b;
+  --map-btn-text: #333333;
+}
+
+/* Dark: white text on black. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #eeeeee;
+  --bg: #121212;
+  --surface: #1f1f1f;
+  --border: rgba(255, 255, 255, 0.25);
+  --accent: #eeeeee;
+  --bg-panel: rgba(255, 255, 255, 0.06);
+  --star-filled: #ffb400;
+  --star-empty: #4a4a4a;
+  --danger-bg: #c0392b;
+  --danger-text: #ffffff;
+  --error: #ff6b5b;
+  --map-btn-text: #333333;
 }
 
 * {
@@ -24,18 +64,18 @@
 
 html,
 body {
-  background: var(--butter);
-  color: var(--wine);
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* Plain buttons and fields in the theme; buttons with their own class
    (tabs, icons, swatches…) override this. */
 button {
   padding: 0.3rem 0.7rem;
-  border: 1px solid var(--wine);
+  border: 1px solid var(--text);
   border-radius: 4px;
-  background: var(--cream);
-  color: var(--wine);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -49,7 +89,7 @@ button:disabled {
 input,
 select,
 textarea {
-  color: var(--wine);
+  color: var(--text);
 }
 
 input[type="text"],
@@ -58,7 +98,7 @@ input[type="date"],
 input[type="search"],
 select,
 textarea {
-  background: var(--cream);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
 }
@@ -166,7 +206,7 @@ form select {
   font-size: 1rem;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: var(--cream);
+  background: var(--surface);
   color: inherit;
 }
 
@@ -651,9 +691,9 @@ tbody tr:hover {
 
 .danger-btn,
 #btn-delete-selected {
-  background: var(--wine);
-  color: var(--butter);
-  border-color: var(--wine);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-bg);
 }
 
 .map-summary {
@@ -764,8 +804,8 @@ tbody tr:hover {
 /* Leaflet's popups in the theme. */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: var(--cream);
-  color: var(--wine);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .map-search {
@@ -1116,7 +1156,7 @@ tbody tr:hover {
   border: none;
   border-radius: 4px;
   background: #fff;
-  color: var(--wine);
+  color: var(--map-btn-text);
   font-size: 18px;
   line-height: 30px;
   cursor: pointer;

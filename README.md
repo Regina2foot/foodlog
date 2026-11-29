@@ -136,7 +136,8 @@ once; the ratings they shared stay. Their private repo can be deleted.
   looks like a restaurant you already have, the app offers to add the
   visit there instead.
 - **Settings** (collapsible sections): data repos, token and nickname;
-  **Export** (CSV, one row per visit);
+  **Export** (CSV, one row per visit); **Colour scheme** (Foodlog, light
+  or dark);
   **Archive** (show closed restaurants as a third list); **Tags** (rename
   or delete a tag everywhere); **History** (every save is a version —
   bring back deleted restaurants, or restore a whole older state).
@@ -168,6 +169,7 @@ Plain HTML/CSS/JavaScript, split into ES modules under `js/`:
 - `googleImport.js` – Google Takeout CSV import (hidden in the app for now)
 - `duplicates.js` – duplicate detection (same Google place / similar name)
 - `tagColors.js` – one distinct colour per tag (stored once assigned)
+- `theme.js` – applies the chosen colour scheme (Foodlog, light, dark)
 - `tagTools.js` – renaming/deleting tags and the bulk tag panel
 - `mapView.js` – the Map tab (Leaflet + OpenStreetMap tiles)
 - `geo.js` – place search / lookup of a tapped spot (Nominatim)

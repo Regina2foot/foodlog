@@ -396,5 +396,5 @@ export function renderTagChipsMulti(container, tags, colors, selected, onChange)
 
 export function setStatus(el, message, isError = false) {
   el.textContent = message;
-  el.style.color = isError ? "#c0392b" : "";
+  el.style.color = isError ? "var(--error)" : "";
 }
